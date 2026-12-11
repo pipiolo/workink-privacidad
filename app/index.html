@@ -19,6 +19,7 @@
     -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
     touch-action: none; overscroll-behavior: none; -webkit-tap-highlight-color: transparent;
   }
+  #root { position: fixed; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 0 0; overflow: hidden; }
   #bar {
     position: fixed; left: 0; right: 0; top: 0; height: 52px;
     padding-top: env(safe-area-inset-top);
@@ -54,6 +55,7 @@
 </style>
 </head>
 <body>
+<div id="root">
 <div id="bar">
   <button id="tPen" title="Boli"><svg viewBox="0 0 24 24"><path d="M4 20l1.2-4.6L15.8 4.8a1.8 1.8 0 0 1 2.6 0l.8.8a1.8 1.8 0 0 1 0 2.6L8.6 18.8z"/><path d="M14 6.6l3.4 3.4"/></svg></button>
   <button id="tHl" title="Resaltador"><svg viewBox="0 0 24 24"><path d="M8.5 14.5l6.8-9.6 3.8 2.7-6.8 9.6z"/><path d="M8.5 14.5l-1.4 3.2 2.4 1.7 2.8-2.2"/><path d="M4 21h8"/></svg></button>
@@ -72,6 +74,7 @@
   <canvas id="live"></canvas>
 </div>
 <div id="toast"></div>
+</div>
 <script src="app.js"></script>
 </body>
 </html>

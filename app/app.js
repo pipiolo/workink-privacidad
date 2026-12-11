@@ -5,7 +5,7 @@
  */
 'use strict';
 
-const VERSION = 'web 0.1';
+const VERSION = 'web 0.2';
 
 // ---------------------------------------------------------------- medidas (iguales a Android)
 const PAGE_W = 595, PAGE_H = 868, MAX_PAGE_W = 720;
@@ -160,11 +160,62 @@ const tctx = tpl.getContext('2d');
 
 let W = 0, H = 0, dpr = 1, pw = PAGE_W, s = 1, ox = 0, S = 1;
 
+// ---------------------------------------------------------------- solo vertical en el iPad
+// Safari no deja bloquear la orientacion: si el iPad esta en horizontal a pantalla completa,
+// la app gira su contenido para seguir en vertical respecto al iPad. En Split View (ventana
+// mas estrecha que la pantalla) se usa la ventana tal cual.
+const root = document.getElementById('root');
+let rot = 0;            // 0, -90 (giro antihorario) o 90 (horario)
+let LW = 0, LH = 0;     // tamano de la app en su propia orientacion (css px)
+
+function deviceAngle() {
+  if (typeof window.orientation === 'number') return window.orientation;   // iOS: 0, 90, -90, 180
+  const a = screen.orientation && screen.orientation.angle;
+  if (a === 90) return -90;
+  if (a === 270) return 90;
+  return 0;
+}
+
+function computeRotation() {
+  const vw = window.innerWidth, vh = window.innerHeight;
+  const big = Math.max(screen.width, screen.height);
+  const touch = navigator.maxTouchPoints > 1;
+  if (touch && vw > vh && vw >= big * 0.95) {
+    const a = deviceAngle();
+    rot = a === -90 ? 90 : -90;
+  } else {
+    rot = 0;
+  }
+  if (rot === 0) {
+    LW = vw; LH = vh;
+    root.style.width = '100%';
+    root.style.height = '100%';
+    root.style.transform = '';
+  } else {
+    LW = vh; LH = vw;
+    root.style.width = LW + 'px';
+    root.style.height = LH + 'px';
+    root.style.transform = rot === -90
+      ? 'translateY(' + LW + 'px) rotate(-90deg)'
+      : 'translateX(' + LH + 'px) rotate(90deg)';
+  }
+}
+
+/** Punto de la pantalla (clientX, clientY) a coordenadas de la app (sin giro). */
+function toLocal(cx, cy) {
+  if (rot === -90) return [LW - cy, cx];
+  if (rot === 90) return [cy, LH - cx];
+  return [cx, cy];
+}
+
+let stageTop = 0;
 function layout() {
-  const top = bar.getBoundingClientRect().bottom;
+  computeRotation();
+  const top = bar.offsetHeight;
+  stageTop = top;
   stage.style.top = top + 'px';
-  W = window.innerWidth;
-  H = window.innerHeight - top;
+  W = LW;
+  H = LH - top;
   dpr = window.devicePixelRatio || 1;
   for (const c of [base, live, tpl]) {
     c.width = Math.round(W * dpr);
@@ -355,8 +406,8 @@ let gesture = null;      // {y0, x0, t} gesto con dos dedos
 let tapCandidate = null;
 
 function toPage(e) {
-  const r = base.getBoundingClientRect();
-  return [(e.clientX - r.left - ox) / s, (e.clientY - r.top) / s];
+  const [x, y] = toLocal(e.clientX, e.clientY);
+  return [(x - ox) / s, (y - stageTop) / s];
 }
 
 function pressureOf(e) {
@@ -391,7 +442,7 @@ base.addEventListener('pointerdown', (e) => {
     return;
   }
   // dedos
-  touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  { const [lx, ly] = toLocal(e.clientX, e.clientY); touches.set(e.pointerId, { x: lx, y: ly }); }
   if (touches.size === 2) {
     const [a, b] = [...touches.values()];
     gesture = { x0: (a.x + b.x) / 2, y0: (a.y + b.y) / 2, t: performance.now() };
@@ -421,7 +472,7 @@ base.addEventListener('pointermove', (e) => {
   }
   const tp = touches.get(e.pointerId);
   if (tp) {
-    tp.x = e.clientX; tp.y = e.clientY;
+    [tp.x, tp.y] = toLocal(e.clientX, e.clientY);
     if (tapCandidate && tapCandidate.id === e.pointerId
         && Math.hypot(e.clientX - tapCandidate.x, e.clientY - tapCandidate.y) > 12) {
       tapCandidate = null;
@@ -467,8 +518,8 @@ document.addEventListener('gesturestart', (e) => e.preventDefault());
 document.addEventListener('contextmenu', (e) => e.preventDefault());
 
 function hitHot(e) {
-  const r = base.getBoundingClientRect();
-  const x = e.clientX - r.left, y = e.clientY - r.top;
+  const [lx, ly] = toLocal(e.clientX, e.clientY);
+  const x = lx, y = ly - stageTop;
   return hot.find((h) => x >= h.x0 && x <= h.x1 && y >= h.y0 && y <= h.y1);
 }
 function fireHot(e) {
@@ -698,9 +749,8 @@ function showSizes(tool) {
     });
     sizes.appendChild(b);
   }
-  const r = btn.getBoundingClientRect();
-  sizes.style.left = r.left + 'px';
-  sizes.style.top = (bar.getBoundingClientRect().bottom + 4) + 'px';
+  sizes.style.left = btn.offsetLeft + 'px';
+  sizes.style.top = (bar.offsetHeight + 4) + 'px';
   sizes.style.display = 'flex';
 }
 function hideSizes() { sizes.style.display = 'none'; }
@@ -723,7 +773,10 @@ function toast(msg) {
 }
 
 // ---------------------------------------------------------------- arranque
-window.addEventListener('resize', () => { if (!cur) layout(); });
+function relayout() { hideSizes(); if (!cur) layout(); }
+window.addEventListener('resize', relayout);
+window.addEventListener('orientationchange', () => setTimeout(relayout, 250));
+if (screen.orientation) screen.orientation.addEventListener('change', () => setTimeout(relayout, 250));
 setInterval(() => {    // la marca de la hora actual avanza sola
   if (!cur && iso(state.date) === iso(today())) { drawTemplate(); redraw(); }
 }, 5 * 60 * 1000);
