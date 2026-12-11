@@ -4,6 +4,12 @@
 <p id="m">Un momento.</p>
 <script>
 (function () {
+  // Workink web (iPad): el permiso llega en el fragmento; se devuelve a la app
+  if (location.hash.indexOf("state=workinkweb-") >= 0) {
+    document.querySelector("h1").textContent = "Volviendo a Workink...";
+    location.replace("app/" + location.hash);
+    return;
+  }
   var m = document.getElementById("m");
   var q = new URLSearchParams(location.search);
   var code = q.get("code"), err = q.get("error"), st = q.get("state") || "";

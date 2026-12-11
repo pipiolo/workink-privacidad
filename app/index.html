@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png?v=2">
+<link rel="icon" href="icon-192.png?v=2">
 <title>Workink</title>
 <style>
   html, body {
@@ -21,60 +21,97 @@
   }
   #root { position: fixed; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 0 0; overflow: hidden; }
   #bar {
-    position: fixed; left: 0; right: 0; top: 0; height: 52px;
-    padding-top: env(safe-area-inset-top);
-    display: flex; align-items: center; gap: 2px; padding-left: 10px; padding-right: 10px;
+    position: absolute; left: 0; right: 0; top: 0; height: 52px; padding-top: env(safe-area-inset-top);
+    display: flex; align-items: center; gap: 0; padding-left: 6px; padding-right: 8px;
     border-bottom: 1px solid #000; background: #fff; z-index: 5;
   }
   #bar button {
-    width: 48px; height: 44px; border: 0; background: transparent; padding: 0;
-    display: flex; align-items: center; justify-content: center; border-radius: 6px; color: #000;
+    width: 46px; height: 44px; border: 0; background: transparent; padding: 0; position: relative;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 6px; color: #000;
   }
   #bar button.on { background: #000; color: #fff; }
-  #bar .sep { width: 1px; height: 28px; background: #999; margin: 0 6px; }
+  #bar button.dim { opacity: 0.3; }
+  #bar button.plus::after { content: '+'; position: absolute; right: 4px; top: 1px; font: bold 13px sans-serif; }
+  #bar .w { display: block; width: 18px; background: currentColor; margin-top: 2px; border-radius: 1px; }
+  #bar .sep { width: 1px; height: 26px; background: #999; margin: 0 4px; flex: none; }
   #bar .grow { flex: 1; }
-  #bar .ver { font-size: 11px; color: #777; }
-  #bar svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.6;
+  #bar .ver { font-size: 10px; color: #888; }
+  #tCount { font-size: 14px; min-width: 40px; text-align: center; }
+  #bar svg, #row svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.6;
     stroke-linecap: round; stroke-linejoin: round; }
+  #row {
+    position: absolute; right: 8px; top: 52px; z-index: 6; display: none; background: #fff;
+    border: 1px solid #000; border-top: 0; padding: 2px 4px; gap: 2px; align-items: center;
+  }
+  #row button { min-width: 64px; height: 56px; border: 0; background: #fff; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 2px; font-size: 11px; color: #000; padding: 0 6px; }
+  #row button + button { border-left: 1px solid #ccc; }
+  #row .info { font-size: 11px; color: #666; padding: 0 10px; }
   #sizes {
-    position: fixed; z-index: 6; display: none; background: #fff; border: 1px solid #000;
-    padding: 4px; gap: 2px;
+    position: absolute; z-index: 7; display: none; background: #fff; border: 1px solid #000; padding: 4px; gap: 2px;
   }
   #sizes button { width: 52px; height: 44px; border: 0; background: #fff; display: flex;
     align-items: center; justify-content: center; border-radius: 4px; }
   #sizes button.on { outline: 2px solid #000; }
   #sizes span { display: block; background: #000; border-radius: 99px; width: 30px; }
   #sizes span.hl { background: #c4c4c4; border-radius: 0; }
-  #stage { position: fixed; left: 0; right: 0; bottom: 0; }
+  #stage { position: absolute; left: 0; right: 0; bottom: 0; }
   #stage canvas { position: absolute; left: 0; top: 0; touch-action: none; }
   #live { mix-blend-mode: multiply; pointer-events: none; }
+  #over { pointer-events: none; }
   #toast {
-    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
-    background: #000; color: #fff; padding: 8px 14px; font-size: 14px; display: none; z-index: 9;
+    position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); max-width: 80%;
+    background: #000; color: #fff; padding: 8px 14px; font-size: 14px; display: none; z-index: 9; text-align: center;
   }
+  #modal { position: absolute; inset: 0; background: rgba(255,255,255,0.6); z-index: 10; display: none;
+    align-items: flex-start; justify-content: center; }
+  #modal .box { margin-top: 120px; background: #fff; border: 2px solid #000; padding: 18px; width: min(460px, 86%); }
+  #modal h2 { margin: 0 0 12px; font-size: 18px; }
+  #modal input { width: 100%; box-sizing: border-box; font-size: 17px; padding: 8px; border: 1px solid #000;
+    -webkit-user-select: text; user-select: text; }
+  #modal .btns { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; }
+  #modal button { font-size: 16px; padding: 8px 16px; border: 1px solid #000; background: #fff; color: #000; }
+  #modal button.ok { background: #000; color: #fff; }
 </style>
 </head>
 <body>
 <div id="root">
 <div id="bar">
-  <button id="tPen" title="Boli"><svg viewBox="0 0 24 24"><path d="M4 20l1.2-4.6L15.8 4.8a1.8 1.8 0 0 1 2.6 0l.8.8a1.8 1.8 0 0 1 0 2.6L8.6 18.8z"/><path d="M14 6.6l3.4 3.4"/></svg></button>
-  <button id="tHl" title="Resaltador"><svg viewBox="0 0 24 24"><path d="M8.5 14.5l6.8-9.6 3.8 2.7-6.8 9.6z"/><path d="M8.5 14.5l-1.4 3.2 2.4 1.7 2.8-2.2"/><path d="M4 21h8"/></svg></button>
-  <button id="tEr" title="Borrador"><svg viewBox="0 0 24 24"><path d="M7.5 19.5L3.8 15.8a1.6 1.6 0 0 1 0-2.3L13 4.3a1.6 1.6 0 0 1 2.3 0l4.4 4.4a1.6 1.6 0 0 1 0 2.3l-8.5 8.5z"/><path d="M8.5 8.8l6.7 6.7"/><path d="M11 19.5h9"/></svg></button>
+  <button id="tToday" title="Hoy"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="1"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><rect x="10.5" y="13" width="3" height="3" fill="currentColor"/></svg></button>
+  <span class="sep"></span>
+  <button id="tPrev" title="Hoja anterior"><svg viewBox="0 0 24 24"><path d="M14.5 5l-7 7 7 7"/></svg></button>
+  <span id="tCount"></span>
+  <button id="tNext" title="Hoja siguiente"><svg viewBox="0 0 24 24"><path d="M9.5 5l7 7-7 7"/></svg></button>
   <span class="sep"></span>
   <button id="tUndo" title="Deshacer"><svg viewBox="0 0 24 24"><path d="M9 7L4.5 11.5 9 16"/><path d="M4.8 11.5H15a4.5 4.5 0 0 1 0 9h-2"/></svg></button>
   <button id="tRedo" title="Rehacer"><svg viewBox="0 0 24 24"><path d="M15 7l4.5 4.5L15 16"/><path d="M19.2 11.5H9a4.5 4.5 0 0 0 0 9h2"/></svg></button>
   <span class="sep"></span>
-  <button id="tToday" title="Hoy"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="1"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><rect x="10.5" y="13" width="3" height="3" fill="currentColor"/></svg></button>
+  <button id="tPen" title="Boli"><svg viewBox="0 0 24 24"><path d="M5 18l1-3.8L15.8 4.4a1.6 1.6 0 0 1 2.3 0l.7.7a1.6 1.6 0 0 1 0 2.3L9 17.2z"/><path d="M14 6.2l3 3"/></svg><span class="w" id="tPenW"></span></button>
+  <button id="tHl" title="Resaltador"><svg viewBox="0 0 24 24"><path d="M8.5 13.5l6.8-9.2 3.6 2.6-6.8 9.2z"/><path d="M8.5 13.5l-1.3 3 2.3 1.6 2.6-2"/></svg><span class="w" id="tHlW"></span></button>
+  <button id="tEr" title="Borrador"><svg viewBox="0 0 24 24"><path d="M7.5 19.5L3.8 15.8a1.6 1.6 0 0 1 0-2.3L13 4.3a1.6 1.6 0 0 1 2.3 0l4.4 4.4a1.6 1.6 0 0 1 0 2.3l-8.5 8.5z"/><path d="M8.5 8.8l6.7 6.7"/><path d="M11 19.5h9"/></svg></button>
+  <button id="tLasso" title="Lazo"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="9.5" rx="8" ry="5.5" stroke-dasharray="3 2.4"/><path d="M8 14.3c-1 1.5-.6 3.2 1 3.7 1.4.4 2.2 1.3 1.6 2.5"/></svg></button>
+  <span class="sep"></span>
+  <button id="tMeet" title="Reunión"><svg viewBox="0 0 24 24"><circle cx="8" cy="8.5" r="2.6"/><circle cx="16" cy="8.5" r="2.6"/><path d="M3 19c0-3 2.2-5 5-5s5 2 5 5M11 19c0-3 2.2-5 5-5s5 2 5 5"/></svg></button>
   <span class="grow"></span>
   <span class="ver" id="ver"></span>
+  <button id="tSet" title="Ajustes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M21.2 12h-2.4M5.2 12H2.8M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7M18.5 18.5l-1.7-1.7M7.2 7.2L5.5 5.5"/><circle cx="12" cy="12" r="6.6"/></svg></button>
 </div>
+<div id="row"></div>
 <div id="sizes"></div>
 <div id="stage">
   <canvas id="base"></canvas>
   <canvas id="live"></canvas>
+  <canvas id="over"></canvas>
 </div>
 <div id="toast"></div>
+<div id="modal"><div class="box">
+  <h2 id="mTitle"></h2>
+  <input id="mInput" type="text" autocomplete="off">
+  <div class="btns"><button id="mCancel"></button><button id="mOk" class="ok"></button></div>
+</div></div>
 </div>
-<script src="app.js?v=0.2.1"></script>
+<script src="store.js?v=1.0"></script>
+<script src="sync.js?v=1.0"></script>
+<script src="app.js?v=1.0"></script>
 </body>
 </html>
