@@ -5,7 +5,7 @@
  */
 'use strict';
 
-const VERSION = 'web 0.2';
+const VERSION = 'web 0.2.1';
 
 // ---------------------------------------------------------------- medidas (iguales a Android)
 const PAGE_W = 595, PAGE_H = 868, MAX_PAGE_W = 720;
@@ -782,7 +782,7 @@ setInterval(() => {    // la marca de la hora actual avanza sola
 }, 5 * 60 * 1000);
 
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
 
 paintTools();
 layout();
