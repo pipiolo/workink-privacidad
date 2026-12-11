@@ -65,9 +65,18 @@
   }
   #modal { position: absolute; inset: 0; background: rgba(255,255,255,0.6); z-index: 10; display: none;
     align-items: flex-start; justify-content: center; }
-  #modal .box { margin-top: 120px; background: #fff; border: 2px solid #000; padding: 18px; width: min(460px, 86%); }
+  #modal .box { margin-top: 90px; max-height: 80vh; overflow: hidden; background: #fff; border: 2px solid #000; padding: 18px; width: min(460px, 86%); }
   #modal h2 { margin: 0 0 12px; font-size: 18px; }
-  #modal input { width: 100%; box-sizing: border-box; font-size: 17px; padding: 8px; border: 1px solid #000;
+  #mBody p { margin: 0 0 8px; font-size: 14px; color: #444; }
+  #mBody .list { max-height: 55vh; overflow-y: auto; border: 1px solid #ccc; -webkit-overflow-scrolling: touch; }
+  #mBody .opt { display: block; width: 100%; text-align: left; border: 0; border-bottom: 1px solid #ddd; padding: 12px 10px;
+    font-size: 16px; background: #fff; color: #000; }
+  #mBody label.opt { display: flex; gap: 10px; align-items: center; }
+  #mBody label.opt input { width: 22px; height: 22px; }
+  #mBody pre { white-space: pre-wrap; font-size: 14px; max-height: 55vh; overflow-y: auto; margin: 0; padding: 8px;
+    border: 1px solid #ccc; -webkit-user-select: text; user-select: text; }
+  #mBody pre.mono { font-family: Menlo, monospace; font-size: 12px; white-space: pre; overflow-x: auto; }
+  #modal input[type=text] { width: 100%; box-sizing: border-box; font-size: 17px; padding: 8px; border: 1px solid #000;
     -webkit-user-select: text; user-select: text; }
   #modal .btns { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; }
   #modal button { font-size: 16px; padding: 8px 16px; border: 1px solid #000; background: #fff; color: #000; }
@@ -106,12 +115,13 @@
 <div id="toast"></div>
 <div id="modal"><div class="box">
   <h2 id="mTitle"></h2>
-  <input id="mInput" type="text" autocomplete="off">
-  <div class="btns"><button id="mCancel"></button><button id="mOk" class="ok"></button></div>
+  <div id="mBody"></div>
+  <div class="btns" id="mBtns"></div>
 </div></div>
 </div>
-<script src="store.js?v=1.0"></script>
-<script src="sync.js?v=1.0"></script>
-<script src="app.js?v=1.0"></script>
+<script src="store.js?v=1.1"></script>
+<script src="sync.js?v=1.1"></script>
+<script src="app.js?v=1.1"></script>
+<script src="ocr.js?v=1.1"></script>
 </body>
 </html>

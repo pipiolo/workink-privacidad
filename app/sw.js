@@ -1,6 +1,6 @@
 // Workink web: funciona sin conexion. Primero la red (para recibir cambios), si no, la copia guardada.
-const CACHE = 'workink-web-10';
-const FILES = ['./', 'index.html', 'store.js', 'sync.js', 'app.js', 'manifest.webmanifest',
+const CACHE = 'workink-web-11';
+const FILES = ['./', 'index.html', 'store.js', 'sync.js', 'app.js', 'ocr.js', 'manifest.webmanifest',
   'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', (e) => {

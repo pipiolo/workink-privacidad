@@ -5,7 +5,7 @@
  */
 'use strict';
 
-const VERSION = 'web 1.0';
+const VERSION = 'web 1.1';
 
 // ---------------------------------------------------------------- medidas (iguales a Android)
 const PAGE_W = 595, PAGE_H = 868, MAX_PAGE_W = 720;
@@ -1305,15 +1305,16 @@ function removeStrokes(list) {
   return removed;
 }
 
-function lassoAction(id) {
+function lassoAction(id, typedText) {
   const sel = S.sel;
   if (id === 'task' && sel && sel.length) {
+    const typed = typeof typedText === 'string' && typedText.trim() !== '';
     const b = selBox(sel);
     let maxid = 0;
     for (const tk of S.tasks) maxid = Math.max(maxid, tk.id);
     const nid = Math.max(Date.now(), maxid + 1);
     S.tasks.push({ id: nid, created: nid, modified: nid, doneAt: 0, done: false, origin: keyOf(S.ref) || '',
-      w: Math.max(1, b[2] - b[0]), h: Math.max(1, b[3] - b[1]), ox: b[0], oy: b[1], strokes: normalized(sel, b), typed: false, text: '' });
+      w: Math.max(1, b[2] - b[0]), h: Math.max(1, b[3] - b[1]), ox: b[0], oy: b[1], strokes: normalized(sel, b), typed, text: typed ? typedText.trim() : '' });
     saveTasks();
     if (inTaskList(S.ref.kind, b)) removeStrokes(sel);   // escrita en la lista: pasa a ser la tarea
     S.sel = null;
@@ -1662,6 +1663,9 @@ const ICONS = {
   cancel: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   cloud: '<svg viewBox="0 0 24 24"><path d="M7 18h10.5a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.2 9.2 4.5 4.5 0 0 0 7 18z"/></svg>',
   sync: '<svg viewBox="0 0 24 24"><path d="M19 8a7.5 7.5 0 0 0-13.5 0M5 16a7.5 7.5 0 0 0 13.5 0"/><path d="M19 3.5V8h-4.5M5 20.5V16h4.5"/></svg>',
+  taskocr: '<svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M7 9h10M12 9v8"/></svg>',
+  ocr: '<svg viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><path d="M8 10h8M8 14h5"/></svg>',
+  export: '<svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 13v6h14v-6"/></svg>',
   auto: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg>',
 };
 function rowButtons(items) {
@@ -1689,6 +1693,8 @@ function showLassoRow() {
   const items = [];
   if (S.sel && S.sel.length) {
     items.push({ icon: 'task', label: t('Tarea'), fn: () => lassoAction('task') });
+    items.push({ icon: 'taskocr', label: t('Tarea OCR'), fn: () => ocrTask() });
+    items.push({ icon: 'ocr', label: t('Texto'), fn: () => ocrSelection() });
     items.push({ icon: 'delete', label: t('Borrar'), fn: () => lassoAction('delete') });
     items.push({ icon: 'move', label: t('Mover'), fn: () => lassoAction('move') });
     items.push({ icon: 'copy', label: t('Copiar'), fn: () => lassoAction('copy') });
@@ -1710,6 +1716,7 @@ function showSettings() {
   } else {
     items.push({ icon: 'cloud', label: t('Conectar con Drive'), fn: () => { savePage(); Auth.start(false); } });
   }
+  items.push({ icon: 'export', label: t('Exportar texto'), fn: () => { hideRow(); ocrExportDialog(); } });
   items.push({ icon: 'auto', label: S.autoSync ? t('Auto: sí') : t('Auto: no'), fn: () => {
     S.autoSync = !S.autoSync;
     localStorage.setItem('workink.auto', S.autoSync ? '1' : '0');
@@ -1762,19 +1769,45 @@ function toast(msg, ms) {
   toastTimer = setTimeout(() => { el.style.display = 'none'; }, ms || 2200);
 }
 let modalOpen = false;
-function dialog(titleText, value, placeholder, okLabel, onOk) {
+/** Ventana propia (los cuadros del sistema no se llevan bien con el giro ni con el lapiz).
+ *  buttons: [{label, fn, primary, keep}] - fn recibe nada; keep = no cerrar al pulsar. */
+function modal(titleText, body, buttons) {
   const m = $('modal');
   $('mTitle').textContent = titleText;
-  const inp = $('mInput');
-  inp.value = value || '';
-  inp.placeholder = placeholder || '';
-  $('mOk').textContent = okLabel;
-  $('mCancel').textContent = t('Cancelar');
+  const b = $('mBody');
+  b.innerHTML = '';
+  if (body) b.appendChild(body);
+  const bb = $('mBtns');
+  bb.innerHTML = '';
+  for (const it of buttons) {
+    const btn = document.createElement('button');
+    btn.textContent = it.label;
+    if (it.primary) btn.className = 'ok';
+    btn.addEventListener('click', () => { if (!it.keep) closeModal(); if (it.fn) it.fn(); });
+    bb.appendChild(btn);
+  }
   m.style.display = 'flex';
   modalOpen = true;
-  const close = () => { m.style.display = 'none'; modalOpen = false; $('mOk').onclick = null; inp.blur(); };
-  $('mOk').onclick = () => { const v = inp.value; close(); onOk(v); };
-  $('mCancel').onclick = close;
+}
+function closeModal() {
+  $('modal').style.display = 'none';
+  modalOpen = false;
+  const a = document.activeElement;
+  if (a && a.blur) a.blur();
+}
+function el(tag, props, children) {
+  const e = document.createElement(tag);
+  Object.assign(e, props || {});
+  for (const c of children || []) e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+  return e;
+}
+function dialog(titleText, value, placeholder, okLabel, onOk, message) {
+  const inp = el('input', { type: 'text', value: value || '', placeholder: placeholder || '', autocomplete: 'off' });
+  const body = el('div', {}, message ? [el('p', { textContent: message }), inp] : [inp]);
+  modal(titleText, body, [
+    { label: t('Cancelar') },
+    { label: okLabel, primary: true, fn: () => onOk(inp.value) },
+  ]);
   setTimeout(() => inp.focus(), 50);
 }
 
