@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Workink">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>Workink</title>
+<style>
+  html, body {
+    margin: 0; height: 100%; overflow: hidden; background: #fff; color: #000;
+    font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+    touch-action: none; overscroll-behavior: none; -webkit-tap-highlight-color: transparent;
+  }
+  #bar {
+    position: fixed; left: 0; right: 0; top: 0; height: 52px;
+    padding-top: env(safe-area-inset-top);
+    display: flex; align-items: center; gap: 2px; padding-left: 10px; padding-right: 10px;
+    border-bottom: 1px solid #000; background: #fff; z-index: 5;
+  }
+  #bar button {
+    width: 48px; height: 44px; border: 0; background: transparent; padding: 0;
+    display: flex; align-items: center; justify-content: center; border-radius: 6px; color: #000;
+  }
+  #bar button.on { background: #000; color: #fff; }
+  #bar .sep { width: 1px; height: 28px; background: #999; margin: 0 6px; }
+  #bar .grow { flex: 1; }
+  #bar .ver { font-size: 11px; color: #777; }
+  #bar svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.6;
+    stroke-linecap: round; stroke-linejoin: round; }
+  #sizes {
+    position: fixed; z-index: 6; display: none; background: #fff; border: 1px solid #000;
+    padding: 4px; gap: 2px;
+  }
+  #sizes button { width: 52px; height: 44px; border: 0; background: #fff; display: flex;
+    align-items: center; justify-content: center; border-radius: 4px; }
+  #sizes button.on { outline: 2px solid #000; }
+  #sizes span { display: block; background: #000; border-radius: 99px; width: 30px; }
+  #sizes span.hl { background: #c4c4c4; border-radius: 0; }
+  #stage { position: fixed; left: 0; right: 0; bottom: 0; }
+  #stage canvas { position: absolute; left: 0; top: 0; touch-action: none; }
+  #live { mix-blend-mode: multiply; pointer-events: none; }
+  #toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+    background: #000; color: #fff; padding: 8px 14px; font-size: 14px; display: none; z-index: 9;
+  }
+</style>
+</head>
+<body>
+<div id="bar">
+  <button id="tPen" title="Boli"><svg viewBox="0 0 24 24"><path d="M4 20l1.2-4.6L15.8 4.8a1.8 1.8 0 0 1 2.6 0l.8.8a1.8 1.8 0 0 1 0 2.6L8.6 18.8z"/><path d="M14 6.6l3.4 3.4"/></svg></button>
+  <button id="tHl" title="Resaltador"><svg viewBox="0 0 24 24"><path d="M8.5 14.5l6.8-9.6 3.8 2.7-6.8 9.6z"/><path d="M8.5 14.5l-1.4 3.2 2.4 1.7 2.8-2.2"/><path d="M4 21h8"/></svg></button>
+  <button id="tEr" title="Borrador"><svg viewBox="0 0 24 24"><path d="M7.5 19.5L3.8 15.8a1.6 1.6 0 0 1 0-2.3L13 4.3a1.6 1.6 0 0 1 2.3 0l4.4 4.4a1.6 1.6 0 0 1 0 2.3l-8.5 8.5z"/><path d="M8.5 8.8l6.7 6.7"/><path d="M11 19.5h9"/></svg></button>
+  <span class="sep"></span>
+  <button id="tUndo" title="Deshacer"><svg viewBox="0 0 24 24"><path d="M9 7L4.5 11.5 9 16"/><path d="M4.8 11.5H15a4.5 4.5 0 0 1 0 9h-2"/></svg></button>
+  <button id="tRedo" title="Rehacer"><svg viewBox="0 0 24 24"><path d="M15 7l4.5 4.5L15 16"/><path d="M19.2 11.5H9a4.5 4.5 0 0 0 0 9h2"/></svg></button>
+  <span class="sep"></span>
+  <button id="tToday" title="Hoy"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="1"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><rect x="10.5" y="13" width="3" height="3" fill="currentColor"/></svg></button>
+  <span class="grow"></span>
+  <span class="ver" id="ver"></span>
+</div>
+<div id="sizes"></div>
+<div id="stage">
+  <canvas id="base"></canvas>
+  <canvas id="live"></canvas>
+</div>
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
