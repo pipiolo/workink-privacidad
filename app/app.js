@@ -5,7 +5,7 @@
  */
 'use strict';
 
-const VERSION = 'web 1.2';
+const VERSION = 'web 1.3';
 
 // ---------------------------------------------------------------- medidas (iguales a Android)
 const PAGE_W = 595, PAGE_H = 868, MAX_PAGE_W = 720;
@@ -24,7 +24,7 @@ const PALM_MS = 600;
 
 // grosor global del boli (100 / 75 / 50 %): en pantallas grandes y nitidas la letra sale gruesa
 const PEN_SCALES = [1, 0.75, 0.5];
-let penScale = 1;
+let penScale = 0.5;   // por defecto 50 %: en el iPad se parece al trazo de la Viwoods
 try { const v = parseFloat(localStorage.getItem('workink.penscale')); if (PEN_SCALES.includes(v)) penScale = v; } catch (e) { /* */ }
 
 function widthFor(p) {
