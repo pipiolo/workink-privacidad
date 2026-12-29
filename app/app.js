@@ -5,7 +5,7 @@
  */
 'use strict';
 
-const VERSION = 'web 1.6';
+const VERSION = 'web 1.7';
 
 // ---------------------------------------------------------------- medidas (iguales a Android)
 const PAGE_W = 595, PAGE_H = 868, MAX_PAGE_W = 720;
@@ -154,6 +154,8 @@ const TR = {
   'nunca': ['nunca', 'never', 'jamais', 'mai', 'nie'],
 };
 Object.assign(TR, {
+  'Estás en una sesión anterior.': ['Estás en una sesión anterior.', 'You are in an earlier session.', 'Vous êtes dans une séance précédente.', 'Sei in una sessione precedente.', 'Du bist in einer früheren Sitzung.'],
+  'Sesión anterior': ['Sesión anterior', 'Earlier session', 'Séance précédente', 'Sessione precedente', 'Frühere Sitzung'],
   'INICIO': ['INICIO', 'HOME', 'ACCUEIL', 'HOME', 'START'],
   'Sin tareas pendientes.': ['Sin tareas pendientes.', 'No pending tasks.', 'Aucune tâche en attente.', 'Nessuna attività in sospeso.', 'Keine offenen Aufgaben.'],
   'Todavía no hay reuniones.': ['Todavía no hay reuniones.', 'No meetings yet.', 'Pas encore de réunions.', 'Ancora nessuna riunione.', 'Noch keine Meetings.'],
@@ -1119,7 +1121,16 @@ function tMeet(r) {
   cx = chip(cx, cy, t('Nombre'), () => askTitle(r.sid));
   const nx = M.neighbour(r.sid, ds, 1), pv = M.neighbour(r.sid, ds, -1);
   if (nx) cx = chip(cx, cy, fecha(parseIso(nx.date)) + ' ▸', () => go(ref('meet', parseIso(nx.date), 1, nx.sid)));
-  if (pv) chip(cx, cy, '◂ ' + fecha(parseIso(pv.date)), () => go(ref('meet', parseIso(pv.date), 1, pv.sid)));
+  if (pv) cx = chip(cx, cy, '◂ ' + fecha(parseIso(pv.date)), () => go(ref('meet', parseIso(pv.date), 1, pv.sid)));
+  if (ss && ds !== iso(today())) {
+    // sesion de otro dia: aviso y boton para abrir la de hoy (no copia nada de esta); a la izquierda, que esta libre
+    const lbl = t('Nueva sesión de hoy'), bw = tw(lbl, 11, true) + 14, free = cx - 14 - 6;
+    let msg = t('Estás en una sesión anterior.');
+    if (tw(msg, 10) + bw + 14 > free) msg = t('Sesión anterior');
+    let x0 = 14;
+    if (tw(msg, 10) + bw + 14 <= free) { text(msg, 14, cy + 13, 10, false, 'left', GRAY); x0 = 14 + tw(msg, 10) + 14; }
+    chip(x0 + bw, cy, lbl, () => meetStart(r.sid, today()));
+  }
   const y = HS + 148;
   if (full) {
     text(t('Asistentes'), 14, y + 26, 16);
@@ -1245,6 +1256,9 @@ function go(r) {
   savePage();
   S.ref = r;
   S.hist = []; S.redo = []; S.sel = null; S.place = null;
+  if (r.kind === 'meet' && r.sid && iso(r.date) === iso(today()) && !M.session(r.sid, iso(r.date))) {
+    M.addSession(r.sid, iso(r.date), nowHHMM());   // la sesion de hoy se crea al llegar a ella
+  }
   if (!S.keepMarks) S.marks = null;
   const k = keyOf(r);
   const d = k ? Store.get(k) : null;
@@ -1277,8 +1291,26 @@ function sheetInfo() {
   if (r.kind === 'meet') return [r.n, Math.max(r.n, Store.seqCount(prefixOf(r)))];
   return [1, 1];
 }
+/** Destino de pasar de hoja en una reunion (como Android y el Kindle): atras desde la hoja 1 va a la ultima hoja de la
+ *  sesion anterior; adelante desde la ultima, a la primera de la siguiente o, si no hay y no es hoy, a la sesion de hoy
+ *  (que se crea). Hojas nuevas solo en la fecha de hoy. Devuelve una ref o null. */
+function meetTarget(forward) {
+  const r = S.ref, ds = iso(r.date), tds = iso(today());
+  if (!forward) {
+    if (r.n > 1) return ref('meet', r.date, r.n - 1, r.sid);
+    const pv = M.neighbour(r.sid, ds, -1);
+    return pv ? ref('meet', parseIso(pv.date), Math.max(1, M.pages(pv)), r.sid) : null;
+  }
+  if (r.n < Store.seqCount(prefixOf(r))) return ref('meet', r.date, r.n + 1, r.sid);
+  const nx = M.neighbour(r.sid, ds, 1);
+  if (nx) return ref('meet', parseIso(nx.date), 1, r.sid);
+  if (ds !== tds) return ref('meet', today(), 1, r.sid);
+  if (S.strokes.length) return ref('meet', r.date, r.n + 1, r.sid);
+  return null;
+}
 function nextSheet() {
   const r = S.ref;
+  if (r.kind === 'meet') { const g = meetTarget(true); if (g) go(g); return; }
   if (r.kind === 'done') { if (r.n < doneSheets()) go(ref('done', r.date, r.n + 1)); return; }
   if (r.kind === 'meet') {
     if (r.n < Store.seqCount(prefixOf(r)) || S.strokes.length) go(ref('meet', r.date, r.n + 1, r.sid));
@@ -1296,7 +1328,7 @@ function nextSheet() {
 function prevSheet() {
   const r = S.ref;
   if ((r.kind === 'todo' || r.kind === 'done') && r.n > 1) go(Object.assign({}, r, { n: r.n - 1 }));
-  else if (r.kind === 'meet' && r.n > 1) go(ref('meet', r.date, r.n - 1, r.sid));
+  else if (r.kind === 'meet') { const g = meetTarget(false); if (g) go(g); }
   else if (r.kind === 'notes') go(r.n > 1 ? ref('notes', r.date, r.n - 1) : ref('day', r.date));
 }
 
@@ -1871,8 +1903,8 @@ function updateBar() {
   const [idx, total] = sheetInfo();
   const k = S.ref.kind;
   $('tCount').textContent = (k === 'day' || k === 'notes' || k === 'todo' || k === 'done' || k === 'meet') ? idx + '/' + total : '';
-  $('tPrev').classList.toggle('dim', !(k === 'notes' || ((k === 'todo' || k === 'done' || k === 'meet') && idx > 1)));
-  const canNext = (k === 'day' || k === 'notes' || k === 'meet' || k === 'todo') || (k === 'done' && idx < total);
+  $('tPrev').classList.toggle('dim', k === 'meet' ? !meetTarget(false) : !(k === 'notes' || ((k === 'todo' || k === 'done') && idx > 1)));
+  const canNext = k === 'meet' ? !!meetTarget(true) : (k === 'day' || k === 'notes' || k === 'todo') || (k === 'done' && idx < total);
   $('tNext').classList.toggle('dim', !canNext);
   $('tNext').classList.toggle('plus', (k === 'day' || k === 'notes' || k === 'meet') && idx === total);
   $('tUndo').classList.toggle('dim', !INKABLE[k]);

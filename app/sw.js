@@ -1,5 +1,5 @@
 // Workink web: funciona sin conexion. Primero la red (para recibir cambios), si no, la copia guardada.
-const CACHE = 'workink-web-16';
+const CACHE = 'workink-web-17';
 const FILES = ['./', 'index.html', 'store.js', 'sync.js', 'app.js', 'ocr.js', 'search.js', 'manifest.webmanifest',
   'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
