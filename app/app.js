@@ -5,7 +5,7 @@
  */
 'use strict';
 
-const VERSION = 'web 1.3';
+const VERSION = 'web 1.4';
 
 // ---------------------------------------------------------------- medidas (iguales a Android)
 const PAGE_W = 595, PAGE_H = 868, MAX_PAGE_W = 720;
@@ -1122,6 +1122,7 @@ function drawOverlay() {
     octx.strokeRect(x0, y0, x1 - x0, y1 - y0);
     octx.setLineDash([]);
   }
+  if (typeof Search !== 'undefined') Search.paintMarks(octx);
 }
 
 // ---------------------------------------------------------------- navegacion entre hojas
@@ -1130,6 +1131,7 @@ function go(r) {
   savePage();
   S.ref = r;
   S.hist = []; S.redo = []; S.sel = null; S.place = null;
+  if (!S.keepMarks) S.marks = null;
   const k = keyOf(r);
   const d = k ? Store.get(k) : null;
   S.strokes = d ? d.strokes.slice() : [];
@@ -1660,6 +1662,9 @@ function showSizes(tool) {
 function hideSizes() { sizes.style.display = 'none'; }
 
 const ICONS = {
+  prev: '<svg viewBox="0 0 24 24"><path d="M14.5 5l-7 7 7 7"/></svg>',
+  next: '<svg viewBox="0 0 24 24"><path d="M9.5 5l7 7-7 7"/></svg>',
+  list: '<svg viewBox="0 0 24 24"><path d="M8 7h12M8 12h12M8 17h12"/><circle cx="4.5" cy="7" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="17" r="1"/></svg>',
   pen: '<svg viewBox="0 0 24 24"><path d="M5 18l1-3.8L15.8 4.4a1.6 1.6 0 0 1 2.3 0l.7.7a1.6 1.6 0 0 1 0 2.3L9 17.2z"/></svg>',
   task: '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 8v8M8 12h8"/></svg>',
   delete: '<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"/></svg>',

@@ -277,6 +277,19 @@ const Sync = {
           if (!res.first_error) res.first_error = name + ': ' + e.message;
         }
       }
+      // indice de busqueda (lo genera Android): solo se baja
+      try {
+        const ir = remote.get('search_index.json');
+        if (ir && ir.md5 && ir.md5 !== localStorage.getItem('workink.idxmd5')) {
+          const data = await drive.download(ir.id);
+          await DB.put('base', 'search_index.json', data);
+          localStorage.setItem('workink.idxmd5', ir.md5);
+          if (typeof Search !== 'undefined') Search.reset();
+          res.index = true;
+        }
+      } catch (e) {
+        if (String(e.message).indexOf('caducado') >= 0) throw e;
+      }
       this.last = Date.now();
       localStorage.setItem('workink.lastSync', String(this.last));
       Store.changes = 0;
