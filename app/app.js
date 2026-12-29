@@ -5,7 +5,7 @@
  */
 'use strict';
 
-const VERSION = 'web 1.1';
+const VERSION = 'web 1.2';
 
 // ---------------------------------------------------------------- medidas (iguales a Android)
 const PAGE_W = 595, PAGE_H = 868, MAX_PAGE_W = 720;
@@ -22,10 +22,15 @@ const DATE_W = 56;
 const FLIP_BIT = 62;
 const PALM_MS = 600;
 
+// grosor global del boli (100 / 75 / 50 %): en pantallas grandes y nitidas la letra sale gruesa
+const PEN_SCALES = [1, 0.75, 0.5];
+let penScale = 1;
+try { const v = parseFloat(localStorage.getItem('workink.penscale')); if (PEN_SCALES.includes(v)) penScale = v; } catch (e) { /* */ }
+
 function widthFor(p) {
   const lv = Math.max(0, Math.min(4, Math.floor(p / 10)));
   const q = Math.max(0.65, Math.min(1.9, p - 10 * lv + 0.35));
-  return 3.5 * q * PEN_MUL[lv];
+  return 3.5 * q * PEN_MUL[lv] * penScale;
 }
 const hlLevelOf = (p) => Math.max(0, Math.min(4, Math.round(-p) - 1));
 
@@ -1655,6 +1660,7 @@ function showSizes(tool) {
 function hideSizes() { sizes.style.display = 'none'; }
 
 const ICONS = {
+  pen: '<svg viewBox="0 0 24 24"><path d="M5 18l1-3.8L15.8 4.4a1.6 1.6 0 0 1 2.3 0l.7.7a1.6 1.6 0 0 1 0 2.3L9 17.2z"/></svg>',
   task: '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 8v8M8 12h8"/></svg>',
   delete: '<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"/></svg>',
   move: '<svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg>',
@@ -1716,6 +1722,12 @@ function showSettings() {
   } else {
     items.push({ icon: 'cloud', label: t('Conectar con Drive'), fn: () => { savePage(); Auth.start(false); } });
   }
+  items.push({ icon: 'pen', label: t('Grosor') + ': ' + Math.round(penScale * 100) + '%', fn: () => {
+    penScale = PEN_SCALES[(PEN_SCALES.indexOf(penScale) + 1) % PEN_SCALES.length];
+    try { localStorage.setItem('workink.penscale', String(penScale)); } catch (e) { /* */ }
+    redraw();
+    showSettings();
+  } });
   items.push({ icon: 'export', label: t('Exportar texto'), fn: () => { hideRow(); ocrExportDialog(); } });
   items.push({ icon: 'auto', label: S.autoSync ? t('Auto: sí') : t('Auto: no'), fn: () => {
     S.autoSync = !S.autoSync;
