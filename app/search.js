@@ -86,7 +86,7 @@ const Search = (() => {
           }
           if (!hit) { all = false; break; }
         }
-        if (all) out.push({ key, text: ln.t, rects, type: typeOf(key), y: ln.r ? ln.r[1] : 0 });
+        if (all) out.push({ key, text: ln.t, rects, r: ln.r, type: typeOf(key), y: ln.r ? ln.r[1] : 0 });
       }
     }
     out.sort((a, b) => {
@@ -113,6 +113,41 @@ const Search = (() => {
     if (/^week_/.test(h.key)) return t('Semana') + ' · ' + f;
     if (/^month_/.test(h.key)) return t('Mes') + ' · ' + h.key.slice(6);
     return h.key;
+  }
+
+  /** Miniatura de lo escrito en la linea (recorte de los trazos de la hoja) con las palabras encontradas enmarcadas. */
+  function thumb(h) {
+    const cv = document.createElement('canvas');
+    const d = Store.get(h.key);
+    if (!h.r || !d) return null;
+    const pad = 6, x0 = h.r[0] - pad, y0 = h.r[1] - pad, x1 = h.r[2] + pad, y1 = h.r[3] + pad;
+    const maxW = 150, maxH = 40, k = Math.min(maxW / (x1 - x0), maxH / (y1 - y0), 1.2);
+    const dp = window.devicePixelRatio || 1;
+    cv.width = Math.max(1, Math.round((x1 - x0) * k * dp)); cv.height = Math.max(1, Math.round((y1 - y0) * k * dp));
+    cv.style.cssText = 'width:' + cv.width / dp + 'px;height:' + cv.height / dp + 'px;flex:none;margin-left:10px;border:1px solid #ddd;background:#fff';
+    const c = cv.getContext('2d');
+    c.fillStyle = '#fff'; c.fillRect(0, 0, cv.width, cv.height);
+    c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = '#000';
+    c.lineWidth = Math.max(1, 1.3 * k * dp);
+    for (const a of d.strokes) {
+      const n = a.length / 3;
+      if (n < 1 || a[2] < 0) continue;
+      let any = false;
+      for (let j = 0; j < n; j++) {
+        const x = a[j * 3], y = a[j * 3 + 1];
+        if (x >= x0 && x <= x1 && y >= y0 && y <= y1) { any = true; break; }
+      }
+      if (!any) continue;
+      c.beginPath();
+      for (let j = 0; j < n; j++) {
+        const X = (a[j * 3] - x0) * k * dp, Y = (a[j * 3 + 1] - y0) * k * dp;
+        if (j === 0) c.moveTo(X, Y); else c.lineTo(X, Y);
+      }
+      c.stroke();
+    }
+    c.strokeStyle = '#000'; c.lineWidth = 2 * dp;
+    for (const r of h.rects) c.strokeRect((r[0] - 3 - x0) * k * dp, (r[1] - 2 - y0) * k * dp, (r[2] - r[0] + 6) * k * dp, (r[3] - r[1] + 4) * k * dp);
+    return cv;
   }
 
   function run(q) {
@@ -152,11 +187,14 @@ const Search = (() => {
       const nav = shown.filter((h) => !h.title);
       for (const h of shown.slice(0, 200)) {
         const b = el('button', { className: 'opt', type: 'button' });
+        b.style.display = 'flex'; b.style.alignItems = 'center';
         const a = el('div', { textContent: h.title ? t('Reunión · ') + h.text : labelOf(h) });
         a.style.cssText = 'font-weight:bold;font-size:15px';
         const c = el('div', { textContent: h.title ? '›' : h.text });
         c.style.cssText = 'font-size:13px;color:#666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis';
-        b.appendChild(a); b.appendChild(c);
+        const left = el('div', { style: 'flex:1;min-width:0' }, [a, c]);
+        b.appendChild(left);
+        if (!h.title) { const th = thumb(h); if (th) b.appendChild(th); }
         b.addEventListener('click', () => {
           closeModal();
           if (h.title) { go(ref('mser', today(), 1, h.sid)); return; }

@@ -5,7 +5,7 @@
  */
 'use strict';
 
-const VERSION = 'web 1.5';
+const VERSION = 'web 1.6';
 
 // ---------------------------------------------------------------- medidas (iguales a Android)
 const PAGE_W = 595, PAGE_H = 868, MAX_PAGE_W = 720;
