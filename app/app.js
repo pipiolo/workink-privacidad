@@ -5,7 +5,7 @@
  */
 'use strict';
 
-const VERSION = 'web 1.4';
+const VERSION = 'web 1.5';
 
 // ---------------------------------------------------------------- medidas (iguales a Android)
 const PAGE_W = 595, PAGE_H = 868, MAX_PAGE_W = 720;
@@ -153,6 +153,17 @@ const TR = {
   'Última: ': ['Última: ', 'Last: ', 'Dernière : ', 'Ultima: ', 'Zuletzt: '],
   'nunca': ['nunca', 'never', 'jamais', 'mai', 'nie'],
 };
+Object.assign(TR, {
+  'INICIO': ['INICIO', 'HOME', 'ACCUEIL', 'HOME', 'START'],
+  'Sin tareas pendientes.': ['Sin tareas pendientes.', 'No pending tasks.', 'Aucune tâche en attente.', 'Nessuna attività in sospeso.', 'Keine offenen Aufgaben.'],
+  'Todavía no hay reuniones.': ['Todavía no hay reuniones.', 'No meetings yet.', 'Pas encore de réunions.', 'Ancora nessuna riunione.', 'Noch keine Meetings.'],
+  'Ver todas': ['Ver todas', 'See all', 'Voir toutes', 'Vedi tutte', 'Alle ansehen'],
+  '+ Nueva reunión': ['+ Nueva reunión', '+ New meeting', '+ Nouvelle réunion', '+ Nuova riunione', '+ Neues Meeting'],
+  'Abrir la sesión de hoy': ['Abrir la sesión de hoy', 'Open today\'s session', 'Ouvrir la séance du jour', 'Apri la sessione di oggi', 'Heutige Sitzung öffnen'],
+  'Nueva sesión de hoy': ['Nueva sesión de hoy', 'New session today', 'Nouvelle séance aujourd\'hui', 'Nuova sessione di oggi', 'Neue Sitzung heute'],
+  'Continuar la del ': ['Continuar la del ', 'Continue the one of ', 'Continuer celle du ', 'Continua quella del ', 'Die vom fortsetzen: '],
+  'Ver todas las sesiones': ['Ver todas las sesiones', 'See all sessions', 'Voir toutes les séances', 'Vedi tutte le sessioni', 'Alle Sitzungen ansehen'],
+});
 const t = (k) => (TR[k] ? TR[k][LI] : k);
 const cap = (x) => x.charAt(0).toUpperCase() + x.slice(1);
 const MES = [...Array(12)].map((_, i) => cap(new Intl.DateTimeFormat(LOC, { month: 'long' }).format(new Date(2026, i, 1))));
@@ -681,6 +692,7 @@ function drawTemplate() {
   C.fillRect(0, 0, tpl.width, tpl.height);
   const r = S.ref;
   switch (r.kind) {
+    case 'home': tHome(r); break;
     case 'year': tYear(r); break;
     case 'month': tMonth(r); break;
     case 'week': tWeek(r); break;
@@ -727,6 +739,108 @@ function tDay(r) {
   for (let i = 0; i < rows; i++) taskLine(pend[i], 173, R, 1 + i, 56);
   labelBox(172, gridY(12), R, gridY(12) + 19, t('NOTAS RAPIDAS'));
   for (let j = 14; gridY(j) <= 886; j++) hline(172, R, gridY(j));
+}
+
+// ---------------------------------------------------------------- inicio (calendario + To Do + reuniones)
+function tHome(r) {
+  const R = rx(), first = new Date(r.date.getFullYear(), r.date.getMonth(), 1);
+  title(t('INICIO'));
+  arrows();
+  const cx1 = 340;
+  text(MES[first.getMonth()].toUpperCase() + ' ' + first.getFullYear(), 14, 112, 13, true);
+  chip(cx1, 98, '>', () => go(ref('home', addMonths(first, 1))));
+  chip(cx1 - 30, 98, '<', () => go(ref('home', addMonths(first, -1))));
+  const gx0 = 14, gy0 = 136, rh = 34, cw = (cx1 - gx0) / 7;
+  for (let k = 0; k < 7; k++) text(LMX[k], gx0 + cw * (k + 0.5), gy0 - 6, 10.5, true, 'center');
+  const off = (first.getDay() + 6) % 7, len = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+  const rows = Math.ceil((off + len) / 7), ink = inkDays(), tnow = iso(today());
+  for (let rr = 0; rr < rows; rr++) {
+    for (let k = 0; k < 7; k++) {
+      const x0 = gx0 + k * cw, y0 = gy0 + rr * rh, idx = rr * 7 + k - off;
+      rc(x0, y0, x0 + cw, y0 + rh);
+      if (idx < 0 || idx >= len) continue;
+      const day = addDays(first, idx);
+      text(String(idx + 1), x0 + cw / 2, y0 + rh / 2 + 5, 14, false, 'center');
+      if (ink.has(iso(day))) fillRc(x0 + cw - 10, y0 + rh - 10, x0 + cw - 5, y0 + rh - 5);
+      if (iso(day) === tnow) rc(x0 + 3, y0 + 3, x0 + cw - 3, y0 + rh - 3, 'rule');
+      link(x0, y0, x0 + cw, y0 + rh, () => go(ref('day', day)));
+    }
+  }
+  // To Do a la derecha
+  const tx0 = cx1 + 18, pend = pending();
+  text('TO DO', tx0, 112, 13, true);
+  chip(R, 98, t('Todo') + ' >', () => go(ref('todo', r.date, 1)));
+  if (!pend.length) text(t('Sin tareas pendientes.'), tx0, 146, 11, false, 'left', GRAY);
+  for (let k = 0; k < Math.min(pend.length, 9); k++) {
+    const top = 140 + 30 * k, tk = pend[k], ax = R - DATE_W;
+    rc(tx0, top - 8, tx0 + 14, top + 6);
+    ln(tx0 + 20, top + 10, R, top + 10, 'thin');
+    drawTask(tk, tx0 + 20, top + 10, ax - tx0 - 24, 26);
+    taskDate(tk, R - 2, top + 8);
+    link(tx0 - 4, top - 12, tx0 + 20, top + 14, () => setDone(tk.id, true));
+    if (tk.origin) link(tx0 + 20, top - 12, ax, top + 14, () => openKey(tk.origin));
+  }
+  if (pend.length > 9) text('+' + (pend.length - 9), R, 140 + 30 * 9 + 6, 10, false, 'right', GRAY);
+  // reuniones
+  ln(14, 424, R, 424, 'rule');
+  text(t('REUNIONES'), 14, 448, 13, true);
+  const xl = chip(R, 434, t('Ver todas') + ' >', () => go(ref('meets', r.date, 1)));
+  chip(xl, 434, t('+ Nueva reunión'), () => newMeeting(today()));
+  const all = M.allSeries();
+  if (!all.length) text(t('Todavía no hay reuniones.'), 14, 490, 12, false, 'left', GRAY);
+  const gap = 8, cardW = (R - 14 - 3 * gap) / 4, cardH = 190, kk = (cardW - 12) / 595;
+  for (let i = 0; i < Math.min(8, all.length); i++) {
+    const se = all[i], x0 = 14 + (i % 4) * (cardW + gap), y0 = 466 + Math.floor(i / 4) * (cardH + gap);
+    rc(x0, y0, x0 + cardW, y0 + cardH);
+    const last = M.last(se.id);
+    for (let yy = 60; 174 + yy <= 850; yy += 30) {
+      const ly = y0 + 44 + yy * kk;
+      if (ly < y0 + cardH - 3) hline(x0 + 6, x0 + cardW - 6, ly);
+    }
+    const dd = last ? Store.get('meet_' + se.id + '_' + last + '_1') : null;
+    if (dd && dd.strokes.length) {
+      C.save();
+      C.beginPath();
+      C.rect(PX(x0 + 2), TY(y0 + 44), PX(x0 + cardW - 2) - PX(x0 + 2), TY(y0 + cardH - 2) - TY(y0 + 44));
+      C.clip();
+      C.strokeStyle = '#000'; C.lineCap = 'round'; C.lineJoin = 'round'; C.lineWidth = Math.max(1, 1.1 * S2);
+      for (const a of dd.strokes) {
+        const n = a.length / 3;
+        if (n < 1 || a[2] < 0) continue;
+        C.beginPath();
+        for (let j = 0; j < n; j++) {
+          const X = PX(x0 + 6 + a[j * 3] * kk), Y = TY(y0 + 44 + (a[j * 3 + 1] - 148) * kk);
+          if (j === 0) C.moveTo(X, Y); else C.lineTo(X, Y);
+        }
+        C.stroke();
+      }
+      C.restore();
+    }
+    fillWhite(x0 + 1, y0 + 1, x0 + cardW - 1, y0 + 42);
+    text(fit(M.title(se.id), 11, true, cardW - 14), x0 + 8, y0 + 16, 11, true);
+    if (last) text(fecha(parseIso(last)), x0 + 8, y0 + 36, 9, false, 'left', GRAY);
+    link(x0, y0, x0 + cardW, y0 + cardH, () => homeMeetMenu(se.id));
+  }
+}
+function fillWhite(x0, y0, x1, y1) { fillRc(x0, y0, x1, y1, '#fff'); }
+
+/** Al tocar una reunion del Inicio: abrir la sesion de hoy, continuar la ultima o ver todas. */
+function homeMeetMenu(sid) {
+  const tds = iso(today()), td = today(), last = M.last(sid);
+  const body = el('div', { className: 'list' });
+  const add = (label, fn) => {
+    const b = el('button', { className: 'opt', type: 'button', textContent: label });
+    b.addEventListener('click', () => { closeModal(); fn(); });
+    body.appendChild(b);
+  };
+  add((M.session(sid, tds) ? t('Abrir la sesión de hoy') : t('Nueva sesión de hoy')) + ' (' + td.getDate() + '/' + (td.getMonth() + 1) + ')',
+    () => meetStart(sid, td));
+  if (last && last !== tds) {
+    const ld = parseIso(last);
+    add(t('Continuar la del ') + ld.getDate() + '/' + (ld.getMonth() + 1), () => go(ref('meet', ld, 1, sid)));
+  }
+  add(t('Ver todas las sesiones'), () => go(ref('mser', today(), 1, sid)));
+  modal(M.title(sid), body, [{ label: t('Cerrar') }]);
 }
 
 function meetChip(x0, y, x1, label, fn) {
@@ -1144,7 +1258,8 @@ function go(r) {
 }
 function shiftPage(dir) {
   const r = S.ref;
-  if (r.kind === 'month') go(ref('month', addMonths(r.date, dir)));
+  if (r.kind === 'home') go(ref('home', addMonths(r.date, dir)));
+  else if (r.kind === 'month') go(ref('month', addMonths(r.date, dir)));
   else if (r.kind === 'week') go(ref('week', addDays(mondayOf(r.date), 7 * dir)));
   else if (r.kind === 'year') go(ref('year', new Date(r.date.getFullYear() + dir, 0, 1)));
   else if (r.kind === 'day' || r.kind === 'notes') go(ref('day', addDays(r.date, dir)));
@@ -1764,6 +1879,7 @@ function updateBar() {
   $('tRedo').classList.toggle('dim', !INKABLE[k]);
 }
 
+$('tHome').addEventListener('click', () => { savePage(); go(ref('home', today())); });
 $('tToday').addEventListener('click', () => go(ref('day', today())));
 $('tPrev').addEventListener('click', prevSheet);
 $('tNext').addEventListener('click', nextSheet);
