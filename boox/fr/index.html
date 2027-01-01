@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="de" href="../de/">
 <link rel="alternate" hreflang="it" href="../it/">
 <link rel="icon" href="../../app/icon-192.png">
-<link rel="stylesheet" href="../estilo.css?v=9">
+<link rel="stylesheet" href="../estilo.css?v=10">
 </head>
 <body>
 <header><div class="dentro">
@@ -35,7 +35,7 @@
     <h1>L’agenda manuscrit pour votre Boox</h1>
     <p><b>Oubliez les agendas en PDF.</b> Écrivez à la main votre journée, vos réunions et vos tâches. Entourez une phrase avec le stylet et elle rejoint votre liste de tâches. Touchez une tâche et vous revenez à la feuille où vous l’avez écrite.</p>
     <div class="pronto"><b>Bientôt sur Google Play</b><a href="#funciones">Voir toutes les fonctions</a></div>
-    <dl class="equipos"><div><dt>Boox</dt><dd>Bientôt</dd></div><div><dt>Android</dt><dd>En développement</dd></div><div><dt>Viwoods</dt><dd>En développement</dd></div></dl>
+    <dl class="equipos"><div><dt>iPad</dt><dd><a href="#ipad">Disponible</a></dd></div><div><dt>Boox</dt><dd>Bientôt</dd></div><div><dt>Android</dt><dd>En développement</dd></div><div><dt>Viwoods</dt><dd>En développement</dd></div></dl>
   </div>
   <div class="tableta"><div><img src="../img/fr/reunion.webp" width="1404" height="1872" alt="Feuille de la réunion « Travaux bureau », avec des notes manuscrites, un montant surligné et deux tâches en attente en haut"></div></div>
 </div></section>
@@ -126,7 +126,7 @@
   <div>
     <h2>OCR hors ligne : votre écriture devient du texte</h2>
     <p>La tablette lit elle-même ce que vous écrivez. Cela marche en avion, sur un chantier ou dans une salle sans wifi, et vos notes ne sont envoyées à aucun serveur pour être reconnues.</p>
-    <p class="nota antes">Pour l’instant, seul l’espagnol est reconnu. Internet n’est nécessaire qu’une fois, pour télécharger le modèle de langue.</p>
+    <p class="nota antes">Pour l’instant, seul l’espagnol est reconnu. Internet n’est nécessaire qu’une fois, pour télécharger le modèle de langue. Sur iPad, une connexion est nécessaire.</p>
     <ul>
       <li>Entourez une phrase et faites-en du texte ou une tâche tapée.</li>
       <li>Corrigez le résultat, copiez-le ou envoyez-le par e-mail.</li>
@@ -161,6 +161,20 @@
     <div><h3>Dans votre Google Drive, si vous voulez</h3><p>Connectez-le et vos feuilles, tâches et réunions se synchronisent avec un dossier privé de l’app. Si vous modifiez deux appareils, les changements sont fusionnés.</p></div>
     <div><h3>En PDF, en texte ou en sauvegarde</h3><p>Exportez une page, une réunion ou tout l’agenda, et enregistrez une sauvegarde dans un fichier.</p></div>
   </div>
+</div></section>
+
+<section class="banda" id="ipad"><div class="dentro par">
+  <div>
+    <h2>Workink sur votre iPad</h2>
+    <p>Les mêmes feuilles, tâches et réunions, dans Safari et sans passer par l’App Store. Il faut un Apple Pencil pour écrire.</p>
+    <a class="boton" href="https://pipiolo.github.io/workink-privacidad/app/">Ouvrir Workink sur l’iPad</a>
+  </div>
+  <ul>
+    <li>Ouvrez-la dans Safari, touchez Partager, puis « Sur l’écran d’accueil ». Elle s’ouvre alors comme une app, même hors connexion.</li>
+    <li>Convertir l’écriture en texte nécessite Internet : les traits choisis sont envoyés à Google pour être reconnus.</li>
+    <li>La synchronisation avec Google Drive est en test et n’est pas encore ouverte à tous. La recherche dans l’écriture en dépend.</li>
+    <li>Il n’est pas possible d’écrire sur iPhone, car il ne prend pas en charge l’Apple Pencil.</li>
+  </ul>
 </div></section>
 
 <section class="banda" id="funciones"><div class="dentro">
@@ -223,7 +237,7 @@
 
 <section class="banda negro" id="privacidad"><div class="dentro">
   <h2>Sans compte, sans publicité et sans serveur à nous</h2>
-  <p class="entrada">Ce que vous écrivez ne nous parvient pas. Cela reste sur votre tablette et, seulement si vous le connectez, dans votre propre Google Drive.</p>
+  <p class="entrada">Ce que vous écrivez ne nous parvient pas. Cela reste sur votre tablette et, seulement si vous le connectez, dans votre propre Google Drive. Sur iPad, l’écriture que vous convertissez en texte est envoyée à Google.</p>
   <a class="boton" href="privacidad.html">Lire la politique de confidentialité</a>
 </div></section>
 </main>
@@ -231,7 +245,7 @@
 <footer><div class="dentro">
   <nav aria-label="Pied de page"><a href="privacidad.html">Politique de confidentialité</a><a href="../../condiciones.html" hreflang="es">Conditions d’utilisation (en espagnol)</a><a href="mailto:info@workink.page">Contact</a></nav>
   <p>Les images montrent les feuilles de Workink avec un contenu d’exemple.</p>
-  <p>Workink est une application indépendante, sans lien avec Onyx, Viwoods ni Google. Boox est une marque d’Onyx International. Viwoods est une marque de son titulaire. Android, Google Play et Google Drive sont des marques de Google LLC.</p>
+  <p>Workink est une application indépendante, sans lien avec Onyx, Viwoods ni Google. Boox est une marque d’Onyx International. Viwoods est une marque de son titulaire. Android, Google Play et Google Drive sont des marques de Google LLC. iPad, iPhone, Safari et Apple Pencil sont des marques d’Apple Inc.</p>
 </div></footer>
 <script>
 for(const b of document.querySelectorAll('.pausa'))b.onclick=()=>{b.textContent=b.parentElement.classList.toggle('parada')?'Reprendre':'Pause'};

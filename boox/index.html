@@ -16,7 +16,7 @@ if(!/[?&]es\b/.test(location.search)){const i=(navigator.language||'en').slice(0
 if(i!=='es')location.replace((['fr','de','it'].includes(i)?i:'en')+'/'+location.hash)}
 </script>
 <link rel="icon" href="../app/icon-192.png">
-<link rel="stylesheet" href="estilo.css?v=9">
+<link rel="stylesheet" href="estilo.css?v=10">
 </head>
 <body>
 <header><div class="dentro">
@@ -39,7 +39,7 @@ if(i!=='es')location.replace((['fr','de','it'].includes(i)?i:'en')+'/'+location.
     <h1>La agenda manuscrita para tu Boox</h1>
     <p><b>Olvídate de los planificadores en PDF.</b> Escribe a mano tu día, tus reuniones y tus tareas. Rodea una frase con el lápiz y pasa a tu lista de tareas. Busca una palabra y aparece la hoja donde la escribiste, también sin conexión.</p>
     <div class="pronto"><b>Próximamente en Google Play</b><a href="#funciones">Ver todas las funciones</a></div>
-    <dl class="equipos"><div><dt>Boox</dt><dd>Próximamente</dd></div><div><dt>Android</dt><dd>En desarrollo</dd></div><div><dt>Viwoods</dt><dd>En desarrollo</dd></div></dl>
+    <dl class="equipos"><div><dt>iPad</dt><dd><a href="#ipad">Ya puedes usarla</a></dd></div><div><dt>Boox</dt><dd>Próximamente</dd></div><div><dt>Android</dt><dd>En desarrollo</dd></div><div><dt>Viwoods</dt><dd>En desarrollo</dd></div></dl>
   </div>
   <div class="tableta"><div><img src="img/es/reunion.webp" width="1404" height="1872" alt="Hoja de la reunión «Reforma oficina», con notas a mano, un importe resaltado y dos tareas pendientes arriba"></div></div>
 </div></section>
@@ -135,7 +135,7 @@ if(i!=='es')location.replace((['fr','de','it'].includes(i)?i:'en')+'/'+location.
       <li>Corrige el resultado, cópialo o envíalo por correo.</li>
       <li>Saca en texto una hoja, una reunión o las páginas que elijas.</li>
     </ul>
-    <p class="nota">Reconoce español. Solo necesita internet una vez, para descargar el modelo de idioma.</p>
+    <p class="nota">Reconoce español. Solo necesita internet una vez, para descargar el modelo de idioma. En el iPad sí necesita conexión.</p>
   </div>
   <div class="lectura">
     <div class="recorte"><img loading="lazy" src="img/letra.webp" width="940" height="206" alt="Tres líneas escritas a mano sobre una reforma"></div>
@@ -165,6 +165,20 @@ if(i!=='es')location.replace((['fr','de','it'].includes(i)?i:'en')+'/'+location.
     <div><h3>En tu Google Drive, si quieres</h3><p>Conéctalo y tus hojas, tareas y reuniones se sincronizan con una carpeta privada de la app. Si cambias algo en dos dispositivos, se combina.</p></div>
     <div><h3>En PDF, en texto o en una copia</h3><p>Exporta una página, una reunión o la agenda entera, y guarda una copia de seguridad en un archivo.</p></div>
   </div>
+</div></section>
+
+<section class="banda" id="ipad"><div class="dentro par">
+  <div>
+    <h2>Workink en tu iPad</h2>
+    <p>Las mismas hojas, tareas y reuniones, desde Safari y sin pasar por la App Store. Para escribir hace falta un Apple Pencil.</p>
+    <a class="boton" href="https://pipiolo.github.io/workink-privacidad/app/">Abrir Workink en el iPad</a>
+  </div>
+  <ul>
+    <li>Ábrela en Safari, toca Compartir y elige «Añadir a pantalla de inicio». Así se abre como una app, también sin conexión.</li>
+    <li>Pasar tu letra a texto necesita internet: los trazos que elijas se envían a Google para reconocerlos.</li>
+    <li>La sincronización con Google Drive está en pruebas y aún no está abierta a todo el mundo. La búsqueda en lo escrito depende de ella.</li>
+    <li>En el iPhone no se puede escribir, porque no admite el Apple Pencil.</li>
+  </ul>
 </div></section>
 
 <section class="banda" id="funciones"><div class="dentro">
@@ -227,7 +241,7 @@ if(i!=='es')location.replace((['fr','de','it'].includes(i)?i:'en')+'/'+location.
 
 <section class="banda negro" id="privacidad"><div class="dentro">
   <h2>Sin cuenta, sin anuncios y sin servidores nuestros</h2>
-  <p class="entrada">Lo que escribes no nos llega. Se queda en tu tableta y, solo si lo conectas, en tu propio Google Drive.</p>
+  <p class="entrada">Lo que escribes no nos llega. Se queda en tu tableta y, solo si lo conectas, en tu propio Google Drive. En el iPad, la letra que pasas a texto se envía a Google.</p>
   <a class="boton" href="privacidad.html?es">Leer la política de privacidad</a>
 </div></section>
 </main>
@@ -235,7 +249,7 @@ if(i!=='es')location.replace((['fr','de','it'].includes(i)?i:'en')+'/'+location.
 <footer><div class="dentro">
   <nav aria-label="Pie"><a href="privacidad.html?es">Política de privacidad</a><a href="../condiciones.html">Condiciones del servicio</a><a href="mailto:info@workink.page">Contacto</a></nav>
   <p>Las imágenes muestran las hojas de Workink con contenido de ejemplo.</p>
-  <p>Workink es una aplicación independiente, sin relación con Onyx, Viwoods ni Google. Boox es una marca de Onyx International. Viwoods es una marca de su titular. Android, Google Play y Google Drive son marcas de Google LLC.</p>
+  <p>Workink es una aplicación independiente, sin relación con Onyx, Viwoods ni Google. Boox es una marca de Onyx International. Viwoods es una marca de su titular. Android, Google Play y Google Drive son marcas de Google LLC. iPad, iPhone, Safari y Apple Pencil son marcas de Apple Inc.</p>
 </div></footer>
 <script>
 for(const b of document.querySelectorAll('.pausa'))b.onclick=()=>{b.textContent=b.parentElement.classList.toggle('parada')?'Reanudar':'Pausar'};
