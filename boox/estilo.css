@@ -77,3 +77,30 @@ code{font-size:.92em;overflow-wrap:anywhere}
  header nav .ancho{display:none}
 }
 .texto-legal .entrada{margin:16px 0 0}
+
+/* ordenar tareas: la lista no se mueve hasta levantar el dedo, igual que en la app */
+.negro .par li,.negro li{border-color:#777}
+.lista{position:relative;background:#fff;aspect-ratio:440/247.6;overflow:hidden;border-radius:4px}
+.lista img{position:absolute;inset:0;width:100%;height:100%}
+.lista i{position:absolute;display:block}
+.marca{left:0;right:0;height:13.7%;background:var(--marca);opacity:0}
+.m1{top:71%}.m2{top:2.4%}
+.despues{opacity:0}
+.rastro{left:76%;width:6px;margin-left:-3px;top:9.3%;height:68.5%;background:var(--tinta);border-radius:3px;transform-origin:bottom;transform:scaleY(0)}
+.dedo{position:absolute;left:0;top:0;width:100%;height:100%}
+.dedo svg{position:absolute;left:76%;top:9.3%;width:13%;margin-left:-5%;margin-top:-1%;fill:#fff;stroke:#111;stroke-width:2.600;stroke-linejoin:round;stroke-linecap:round}
+.toque{left:76%;top:9.3%;width:11%;aspect-ratio:1;margin:-5.5% 0 0 -5.5%;border-radius:50%;background:var(--marca);border:2px solid var(--tinta)}
+.demo button{margin-top:14px;min-height:44px;padding:0 18px;font:inherit;font-size:15px;color:#fff;background:none;border:1.5px solid #fff;border-radius:6px;cursor:pointer}
+.demo button:focus-visible{outline:3px solid var(--marca);outline-offset:3px}
+.demo *{animation-duration:6.5s;animation-iteration-count:infinite;animation-timing-function:linear}
+.parada *{animation-play-state:paused!important}
+.dedo{animation-name:dedo}.toque{animation-name:toque}.rastro{animation-name:rastro}
+.m1{animation-name:m1}.m2{animation-name:m2}.antes{animation-name:antes}.despues{animation-name:despues}
+@keyframes dedo{0%{transform:translate(6%,86%);opacity:0}5%{transform:translate(6%,86%);opacity:1}13%,20%{transform:translateY(68.5%);animation-timing-function:ease-in-out}52%,60%{transform:none;opacity:1}70%,100%{transform:translate(8%,10%);opacity:0}}
+@keyframes toque{0%,13%{opacity:0}15%,58%{opacity:1}59%,100%{opacity:0}}
+@keyframes rastro{0%,20%{transform:scaleY(0);opacity:1;animation-timing-function:ease-in-out}52%,58%{transform:none;opacity:1}59%,100%{transform:none;opacity:0}}
+@keyframes m1{0%,14%{opacity:0}15%,58.9%{opacity:1}59%,100%{opacity:0}}
+@keyframes m2{0%,58.9%{opacity:0}59%,90%{opacity:1}96%,100%{opacity:0}}
+@keyframes antes{0%,58.9%{opacity:1}59%,99.9%{opacity:0}100%{opacity:1}}
+@keyframes despues{0%,58.9%{opacity:0}59%,99.9%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.demo *{animation:none!important}.m1{opacity:1}.rastro{transform:none}#pausa{display:none}}
