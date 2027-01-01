@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="de" href="../de/">
 <link rel="alternate" hreflang="it" href="../it/">
 <link rel="icon" href="../../app/icon-192.png">
-<link rel="stylesheet" href="../estilo.css?v=9">
+<link rel="stylesheet" href="../estilo.css?v=10">
 </head>
 <body>
 <header><div class="dentro">
@@ -35,7 +35,7 @@
     <h1>Der handschriftliche Planer für dein Boox</h1>
     <p><b>Vergiss PDF-Planer.</b> Schreib deinen Tag, deine Meetings und deine Aufgaben von Hand. Kreise einen Satz mit dem Stift ein, und er landet auf deiner Aufgabenliste. Tippe auf eine Aufgabe, und du bist wieder auf dem Blatt, auf dem du sie notiert hast.</p>
     <div class="pronto"><b>Demnächst bei Google Play</b><a href="#funciones">Alle Funktionen ansehen</a></div>
-    <dl class="equipos"><div><dt>Boox</dt><dd>Demnächst</dd></div><div><dt>Android</dt><dd>In Entwicklung</dd></div><div><dt>Viwoods</dt><dd>In Entwicklung</dd></div></dl>
+    <dl class="equipos"><div><dt>iPad</dt><dd><a href="#ipad">Verfügbar</a></dd></div><div><dt>Boox</dt><dd>Demnächst</dd></div><div><dt>Android</dt><dd>In Entwicklung</dd></div><div><dt>Viwoods</dt><dd>In Entwicklung</dd></div></dl>
   </div>
   <div class="tableta"><div><img src="../img/de/reunion.webp" width="1404" height="1872" alt="Meeting-Blatt „Büroumbau“ mit handschriftlichen Notizen, einem markierten Betrag und zwei offenen Aufgaben oben"></div></div>
 </div></section>
@@ -126,7 +126,7 @@
   <div>
     <h2>OCR ohne Internet: Aus Handschrift wird Text</h2>
     <p>Das Tablet selbst liest, was du schreibst. Das klappt im Flugzeug, auf der Baustelle oder im Raum ohne WLAN, und deine Notizen werden zur Erkennung an keinen Server geschickt.</p>
-    <p class="nota antes">Derzeit wird nur Spanisch erkannt. Internet ist nur einmal nötig, um das Sprachmodell zu laden.</p>
+    <p class="nota antes">Derzeit wird nur Spanisch erkannt. Internet ist nur einmal nötig, um das Sprachmodell zu laden. Auf dem iPad ist eine Verbindung nötig.</p>
     <ul>
       <li>Kreise einen Satz ein und mach daraus Text oder eine getippte Aufgabe.</li>
       <li>Korrigiere das Ergebnis, kopiere es oder verschicke es per E-Mail.</li>
@@ -161,6 +161,20 @@
     <div><h3>In deinem Google Drive, wenn du willst</h3><p>Verbinde es, und deine Blätter, Aufgaben und Meetings werden mit einem privaten Ordner der App synchronisiert. Änderungen auf zwei Geräten werden zusammengeführt.</p></div>
     <div><h3>Als PDF, als Text oder als Sicherung</h3><p>Exportiere eine Seite, ein Meeting oder den ganzen Planer und speichere eine Sicherung als Datei.</p></div>
   </div>
+</div></section>
+
+<section class="banda" id="ipad"><div class="dentro par">
+  <div>
+    <h2>Workink auf deinem iPad</h2>
+    <p>Dieselben Blätter, Aufgaben und Meetings, in Safari und ohne App Store. Zum Schreiben brauchst du einen Apple Pencil.</p>
+    <a class="boton" href="https://pipiolo.github.io/workink-privacidad/app/">Workink auf dem iPad öffnen</a>
+  </div>
+  <ul>
+    <li>Öffne sie in Safari, tippe auf Teilen und wähle „Zum Home-Bildschirm“. Danach startet sie wie eine App, auch offline.</li>
+    <li>Handschrift in Text umzuwandeln braucht Internet: Die gewählten Striche werden zur Erkennung an Google gesendet.</li>
+    <li>Die Synchronisierung mit Google Drive wird noch getestet und steht noch nicht allen offen. Die Suche in der Handschrift hängt davon ab.</li>
+    <li>Auf dem iPhone kannst du nicht schreiben, weil es den Apple Pencil nicht unterstützt.</li>
+  </ul>
 </div></section>
 
 <section class="banda" id="funciones"><div class="dentro">
@@ -223,7 +237,7 @@
 
 <section class="banda negro" id="privacidad"><div class="dentro">
   <h2>Kein Konto, keine Werbung und keine Server von uns</h2>
-  <p class="entrada">Was du schreibst, erreicht uns nicht. Es bleibt auf deinem Tablet und, nur wenn du es verbindest, in deinem eigenen Google Drive.</p>
+  <p class="entrada">Was du schreibst, erreicht uns nicht. Es bleibt auf deinem Tablet und, nur wenn du es verbindest, in deinem eigenen Google Drive. Auf dem iPad wird Handschrift, die du in Text umwandelst, an Google gesendet.</p>
   <a class="boton" href="privacidad.html">Datenschutzerklärung lesen</a>
 </div></section>
 </main>
@@ -231,7 +245,7 @@
 <footer><div class="dentro">
   <nav aria-label="Fußzeile"><a href="privacidad.html">Datenschutzerklärung</a><a href="../../condiciones.html" hreflang="es">Nutzungsbedingungen (auf Spanisch)</a><a href="mailto:info@workink.page">Kontakt</a></nav>
   <p>Die Bilder zeigen Workink-Blätter mit Beispielinhalten.</p>
-  <p>Workink ist eine unabhängige App ohne Verbindung zu Onyx, Viwoods oder Google. Boox ist eine Marke von Onyx International. Viwoods ist eine Marke des jeweiligen Inhabers. Android, Google Play und Google Drive sind Marken von Google LLC.</p>
+  <p>Workink ist eine unabhängige App ohne Verbindung zu Onyx, Viwoods oder Google. Boox ist eine Marke von Onyx International. Viwoods ist eine Marke des jeweiligen Inhabers. Android, Google Play und Google Drive sind Marken von Google LLC. iPad, iPhone, Safari und Apple Pencil sind Marken von Apple Inc.</p>
 </div></footer>
 <script>
 for(const b of document.querySelectorAll('.pausa'))b.onclick=()=>{b.textContent=b.parentElement.classList.toggle('parada')?'Fortsetzen':'Pause'};
