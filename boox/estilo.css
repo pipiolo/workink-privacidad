@@ -104,3 +104,10 @@ code{font-size:.92em;overflow-wrap:anywhere}
 @keyframes antes{0%,58.9%{opacity:1}59%,99.9%{opacity:0}100%{opacity:1}}
 @keyframes despues{0%,58.9%{opacity:0}59%,99.9%{opacity:1}100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.demo *{animation:none!important}.m1{opacity:1}.rastro{transform:none}#pausa{display:none}}
+
+/* OCR */
+.lectura svg{display:block;width:30px;margin:16px auto;fill:none;stroke:var(--tinta);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.texto-rec{background:#fff;border:3px solid var(--tinta);padding:20px 24px 24px}
+.texto-rec p{margin-top:12px;line-height:1.75}
+.par>div>.nota{font-size:15px;border-top:1.5px solid var(--tinta);margin-top:0;padding-top:13px;font-weight:600}
+@media(max-width:1000px){header nav .ancho{display:none}}

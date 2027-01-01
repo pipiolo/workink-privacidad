@@ -7,7 +7,7 @@
 <meta name="description" content="Agenda manuscrita para tabletas Boox: día, semana, mes, reuniones y tareas escritas a mano, con búsqueda en lo escrito y copia opcional en tu Google Drive.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../app/icon-192.png">
-<link rel="stylesheet" href="estilo.css?v=2">
+<link rel="stylesheet" href="estilo.css?v=3">
 </head>
 <body>
 <div class="borrador"><p>Borrador para validar. Todavía no es la web definitiva.</p></div>
@@ -17,6 +17,7 @@
     <a class="ancho" href="#hojas">Hojas</a>
     <a class="ancho" href="#reuniones">Reuniones</a>
     <a class="ancho" href="#ordenar">Tareas</a>
+    <a class="ancho" href="#ocr">OCR</a>
     <a class="ancho" href="#buscar">Buscar</a>
     <a href="#funciones">Funciones</a>
     <a href="privacidad.html">Privacidad</a>
@@ -27,7 +28,7 @@
 <section class="banda portada amarillo" id="inicio"><div class="dentro">
   <div class="texto">
     <h1>La agenda manuscrita para tu Boox</h1>
-    <p>Escribe a mano tu día, tus reuniones y tus tareas. Rodea una frase con el lápiz y pasa a tu lista de tareas. Busca una palabra y aparece la hoja donde la escribiste.</p>
+    <p>Escribe a mano tu día, tus reuniones y tus tareas. Rodea una frase con el lápiz y pasa a tu lista de tareas. Busca una palabra y aparece la hoja donde la escribiste, también sin conexión.</p>
     <div class="pronto"><b>Próximamente en Google Play</b><a href="#funciones">Ver todas las funciones</a></div>
   </div>
   <div class="tableta"><div><img src="img/reunion.webp" width="1404" height="1872" alt="Hoja de la reunión «Reforma oficina», con notas a mano, un importe resaltado y dos tareas pendientes arriba"></div></div>
@@ -79,15 +80,34 @@
   </div>
 </div></section>
 
+<section class="banda amarillo" id="ocr"><div class="dentro par">
+  <div>
+    <h2>OCR sin conexión: tu letra se convierte en texto</h2>
+    <p>La propia tableta lee lo que escribes a mano. Funciona en un avión, en una obra o en una sala sin wifi, y tus notas no se envían a ningún servidor para reconocerlas.</p>
+    <ul>
+      <li>Rodea una frase y conviértela en texto o en tarea escrita.</li>
+      <li>Corrige el resultado, cópialo o envíalo por correo.</li>
+      <li>Saca en texto una hoja, una reunión o las páginas que elijas.</li>
+    </ul>
+    <p class="nota">Reconoce español. Solo necesita internet una vez, para descargar el modelo de idioma.</p>
+  </div>
+  <div class="lectura">
+    <div class="recorte"><img loading="lazy" src="img/letra.webp" width="940" height="206" alt="Tres líneas escritas a mano sobre una reforma"></div>
+    <svg viewBox="0 0 24 34" aria-hidden="true"><path d="M12 2v28M3 21l9 10 9-10"/></svg>
+    <div class="texto-rec"><h3>Texto reconocido</h3>
+      <p>Plano 3 aprobado, sin cambios en la entrada<br>Presupuesto: 14.500 € sin mobiliario<br>Falta la licencia del ayuntamiento</p></div>
+  </div>
+</div></section>
+
 <section class="banda" id="buscar"><div class="dentro par">
   <div class="recorte"><img loading="lazy" src="img/buscar.webp" width="1404" height="1872" style="aspect-ratio:1404/1080;object-fit:cover;object-position:top" alt="Búsqueda de la palabra presupuesto, con tres resultados y un recorte de lo escrito en cada uno"></div>
   <div class="primero">
     <h2>Busca en lo que escribiste a mano</h2>
-    <p>Workink reconoce tu letra en la propia tableta y te enseña un recorte de cada resultado. Al abrirlo, la palabra aparece enmarcada en la hoja.</p>
+    <p>Escribe una palabra y Workink te enseña un recorte de cada hoja donde aparece. Al abrirlo, la palabra aparece enmarcada en la hoja.</p>
     <ul>
       <li>Da igual si escribes con mayúsculas o sin acentos.</li>
       <li>Filtra por día, notas, reuniones u otras hojas.</li>
-      <li>El reconocimiento funciona en español. La primera vez necesita internet para descargar el modelo.</li>
+      <li>La búsqueda también funciona sin conexión.</li>
     </ul>
   </div>
 </div></section>
@@ -135,6 +155,10 @@
       <li>Panel con las tareas pendientes de esta sesión y de las anteriores</li>
       <li>Enlaces a cada reunión desde el día y la semana</li>
       <li>Archivar las terminadas sin perder nada</li></ul></div>
+    <div class="grupo"><h3>Reconocer la escritura (OCR)</h3><ul>
+      <li>En la propia tableta y sin conexión, una vez descargado el modelo de idioma</li>
+      <li>Texto en español, que puedes corregir antes de usarlo</li>
+      <li>De una frase rodeada con el lazo o de páginas enteras</li></ul></div>
     <div class="grupo"><h3>Buscar</h3><ul>
       <li>Palabras dentro de lo escrito a mano y títulos de reunión</li>
       <li>Encuentra también palabras parecidas, por si una letra no se reconoce bien</li>
