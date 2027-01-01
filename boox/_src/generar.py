@@ -7,7 +7,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__)); WEB = os.path.dirname(AQUI)
 L = ['es', 'en', 'fr', 'de', 'it']
 N = ['Español', 'English', 'Français', 'Deutsch', 'Italiano']
 ROT = ['Idioma', 'Language', 'Langue', 'Sprache', 'Lingua']
-V = '6'
+V = '7'
 lee = lambda f: open(os.path.join(AQUI, f), encoding='utf-8').read()
 
 def raiz(l): return './' if l == 'es' else '../'
@@ -57,7 +57,7 @@ for k, l in enumerate(L):
     if l == 'es': h = h.replace('href="privacidad.html"', 'href="privacidad.html?es"')
     else:  # el aviso de que solo reconoce español va antes de las ventajas
         nota = re.search(r'    <p class="nota">.*?</p>\n', h)[0]
-        h = h.replace(nota, '').replace('<section class="banda amarillo" id="ocr">', '<section class="banda amarillo" id="ocr">')
+        h = h.replace(nota, '')
         i = h.index('<ul>', h.index('id="ocr"')); h = h[:i].rstrip(' ') + nota.replace('"nota"', '"nota antes"') + '    ' + h[i:]
     escribe(l, '', comun(h, l, ''))
     t = P[l]; q = '?es' if l == 'es' else ''

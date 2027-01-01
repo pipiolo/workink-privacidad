@@ -13,11 +13,12 @@ h3{font-size:19px;letter-spacing:0}
 p{margin:0;max-width:62ch}
 .banda{padding:clamp(48px,7vw,96px) max(5vw,18px)}
 .dentro{max-width:1160px;margin:0 auto}
-.amarillo{background:var(--marca)}
+/* dos bandas blancas seguidas se separan con una línea; --marca (amarillo) queda solo para las animaciones */
+.banda:not(.negro)+.banda:not(.negro){border-top:1.5px solid var(--tinta)}
 .negro{background:var(--tinta);color:var(--papel)}
 .borrador{background:var(--tinta);color:var(--papel);font-size:14px;padding:8px max(5vw,18px);text-align:center}
 .borrador p{margin:0 auto}
-header{position:sticky;top:0;z-index:5;background:var(--marca);border-bottom:1.5px solid var(--tinta);padding:0 max(5vw,18px)}
+header{position:sticky;top:0;z-index:5;background:var(--papel);border-bottom:1.5px solid var(--tinta);padding:0 max(5vw,18px)}
 header .dentro{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:60px}
 .logo{font-weight:700;font-size:21px;letter-spacing:-.02em;text-decoration:none;padding:10px 0}
 nav{display:flex;gap:22px;font-size:16px}
@@ -49,7 +50,7 @@ nav a:hover{text-decoration:underline}
 .grupo h3{font-size:22px;padding-bottom:10px;border-bottom:1.5px solid var(--tinta)}
 .grupo ul{margin:0;padding:0;list-style:none}
 .grupo li{padding:10px 0;border-bottom:1px solid #bbb;line-height:1.45}
-.negro .boton{display:inline-block;margin-top:26px;background:var(--marca);color:var(--tinta);text-decoration:none;font-weight:600;padding:13px 20px;border-radius:6px}
+.negro .boton{display:inline-block;margin-top:26px;background:var(--papel);color:var(--tinta);text-decoration:none;font-weight:600;padding:13px 20px;border-radius:6px}
 footer{padding:36px max(5vw,18px) 48px;font-size:15px;color:var(--gris)}
 footer .dentro{display:grid;gap:14px}
 footer p{max-width:80ch}
@@ -60,7 +61,7 @@ footer nav{flex-wrap:wrap;gap:0 24px;color:var(--tinta)}
 .texto-legal p,.texto-legal ul{margin:0 0 14px;max-width:none}
 .texto-legal ul{padding-left:22px}
 .texto-legal li{margin-bottom:8px}
-.resumen{background:var(--marca);padding:22px 24px;margin:28px 0}
+.resumen{border:1.5px solid var(--tinta);padding:22px 24px;margin:28px 0}
 .resumen p:last-child{margin:0}
 .texto-legal hr{border:0;border-top:1.5px solid var(--tinta);margin:72px 0}
 code{font-size:.92em;overflow-wrap:anywhere}
@@ -91,7 +92,7 @@ code{font-size:.92em;overflow-wrap:anywhere}
 .dedo svg{position:absolute;left:76%;top:9.3%;width:13%;margin-left:-5%;margin-top:-1%;fill:#fff;stroke:#111;stroke-width:2.600;stroke-linejoin:round;stroke-linecap:round}
 .toque{left:76%;top:9.3%;width:11%;aspect-ratio:1;margin:-5.5% 0 0 -5.5%;border-radius:50%;background:var(--marca);border:2px solid var(--tinta)}
 .demo button{margin-top:14px;min-height:44px;padding:0 18px;font:inherit;font-size:15px;color:#fff;background:none;border:1.5px solid #fff;border-radius:6px;cursor:pointer}
-.demo button:focus-visible{outline:3px solid var(--marca);outline-offset:3px}
+.demo button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .demo *{animation-duration:6.5s;animation-iteration-count:infinite;animation-timing-function:linear}
 .parada *{animation-play-state:paused!important}
 .dedo{animation-name:dedo}.toque{animation-name:toque}.rastro{animation-name:rastro}
@@ -116,7 +117,7 @@ code{font-size:.92em;overflow-wrap:anywhere}
 #pdf h2{max-width:22em}
 .frente{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:36px;text-align:left}
 .frente th{font-size:19px;padding:0 0 12px;vertical-align:bottom}
-.frente th+th{color:var(--marca)}
+.frente th:first-child{color:#b5b5b5}
 .frente td{padding:16px 28px 16px 0;border-top:1px solid #777;vertical-align:top;line-height:1.45}
 .frente td:first-child{color:#b5b5b5}
 .frente td+td{font-size:19px;font-weight:600;padding-right:0}
@@ -150,7 +151,7 @@ header nav{margin-left:auto}
 .idioma a{display:block;padding:12px 16px;text-decoration:none}
 .idioma a+a{border-top:1px solid #bbb}
 .idioma a[aria-current]{font-weight:700}
-.idioma a:hover{background:var(--marca)}
+.idioma a:hover{background:var(--tinta);color:var(--papel)}
 .par>div>.antes{border:0;margin-top:16px;padding-top:0;font-size:17px}
 @media(max-width:460px){header .dentro{gap:12px}header nav{gap:14px;font-size:15px}}
 .texto-legal{overflow-wrap:break-word}
