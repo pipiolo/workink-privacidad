@@ -2,7 +2,6 @@
 T = [
 ('Workink, agenda manuscrita para Boox','Workink, a handwritten planner for Boox','Workink, l’agenda manuscrit pour Boox','Workink, der handschriftliche Planer für Boox','Workink, l’agenda scritta a mano per Boox'),
 ('Agenda manuscrita para tabletas Boox: día, semana, mes, reuniones y tareas escritas a mano, con búsqueda en lo escrito y copia opcional en tu Google Drive.','Handwritten planner for Boox tablets: days, weeks, months, meetings and tasks written by hand, with an optional copy in your own Google Drive.','Agenda manuscrit pour tablettes Boox : jours, semaines, mois, réunions et tâches écrits à la main, avec une copie facultative dans votre Google Drive.','Handschriftlicher Planer für Boox-Tablets: Tage, Wochen, Monate, Meetings und Aufgaben von Hand, auf Wunsch mit Kopie in deinem Google Drive.','Agenda scritta a mano per tablet Boox: giorni, settimane, mesi, riunioni e attività, con copia facoltativa nel tuo Google Drive.'),
-('Borrador para validar. Todavía no es la web definitiva.','Draft for review. This is not the final website yet.','Brouillon à valider. Ce n’est pas encore le site définitif.','Entwurf zur Prüfung. Noch nicht die endgültige Website.','Bozza da approvare. Non è ancora il sito definitivo.'),
 ('aria-label="Principal"','aria-label="Main"','aria-label="Navigation principale"','aria-label="Hauptnavigation"','aria-label="Principale"'),
 ('aria-label="Pie"','aria-label="Footer"','aria-label="Pied de page"','aria-label="Fußzeile"','aria-label="Piè di pagina"'),
 ('href="#hojas">Hojas<','href="#hojas">Pages<','href="#hojas">Feuilles<','href="#hojas">Blätter<','href="#hojas">Fogli<'),
@@ -148,9 +147,9 @@ T = [
 ]
 # Textos del marco de la página de privacidad: título, descripción, franja, «Funciones»
 P = {
-'es':('Política de privacidad de Workink','Qué datos usa Workink para Boox, dónde se guardan y cómo borrarlos.','Borrador para validar. Todavía no está en vigor.','Funciones','Condiciones del servicio'),
-'en':('Workink privacy policy','What data Workink for Boox uses, where it is kept and how to delete it.','Draft for review. Not in force yet.','Features','Terms of service (in Spanish)'),
-'fr':('Politique de confidentialité de Workink','Quelles données Workink pour Boox utilise, où elles sont conservées et comment les supprimer.','Brouillon à valider. Pas encore en vigueur.','Fonctions','Conditions d’utilisation (en espagnol)'),
-'de':('Datenschutzerklärung von Workink','Welche Daten Workink für Boox nutzt, wo sie liegen und wie du sie löschst.','Entwurf zur Prüfung. Noch nicht in Kraft.','Funktionen','Nutzungsbedingungen (auf Spanisch)'),
-'it':('Informativa sulla privacy di Workink','Quali dati usa Workink per Boox, dove si trovano e come eliminarli.','Bozza da approvare. Non ancora in vigore.','Funzioni','Condizioni del servizio (in spagnolo)'),
+'es':('Política de privacidad de Workink','Qué datos usa Workink para Boox, dónde se guardan y cómo borrarlos.','Funciones','Condiciones del servicio'),
+'en':('Workink privacy policy','What data Workink for Boox uses, where it is kept and how to delete it.','Features','Terms of service (in Spanish)'),
+'fr':('Politique de confidentialité de Workink','Quelles données Workink pour Boox utilise, où elles sont conservées et comment les supprimer.','Fonctions','Conditions d’utilisation (en espagnol)'),
+'de':('Datenschutzerklärung von Workink','Welche Daten Workink für Boox nutzt, wo sie liegen und wie du sie löschst.','Funktionen','Nutzungsbedingungen (auf Spanisch)'),
+'it':('Informativa sulla privacy di Workink','Quali dati usa Workink per Boox, dove si trovano e come eliminarli.','Funzioni','Condizioni del servizio (in spagnolo)'),
 }

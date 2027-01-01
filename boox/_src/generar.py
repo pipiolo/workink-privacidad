@@ -7,7 +7,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__)); WEB = os.path.dirname(AQUI)
 L = ['es', 'en', 'fr', 'de', 'it']
 N = ['Español', 'English', 'Français', 'Deutsch', 'Italiano']
 ROT = ['Idioma', 'Language', 'Langue', 'Sprache', 'Lingua']
-V = '7'
+V = '8'
 lee = lambda f: open(os.path.join(AQUI, f), encoding='utf-8').read()
 
 def raiz(l): return './' if l == 'es' else '../'
@@ -73,14 +73,13 @@ for k, l in enumerate(L):
 <link rel="stylesheet" href="estilo.css?v=0">
 </head>
 <body>
-<div class="borrador"><p>{t[2]}</p></div>
 <header><div class="dentro">
   <a class="logo" href="./{q}">Workink</a>
-  <nav><a href="./{q}#funciones">{t[3]}</a></nav>
+  <nav><a href="./{q}#funciones">{t[2]}</a></nav>
 </div></header>
 <main class="banda"><article class="texto-legal">
 {lee(f'privacidad.{l}.html')}</article></main>
-<footer><div class="dentro"><nav><a href="./{q}">Workink</a><a href="../condiciones.html" hreflang="es">{t[4]}</a></nav></div></footer>
+<footer><div class="dentro"><nav><a href="./{q}">Workink</a><a href="../condiciones.html" hreflang="es">{t[3]}</a></nav></div></footer>
 </body>
 </html>
 ''', l, 'privacidad.html'))
