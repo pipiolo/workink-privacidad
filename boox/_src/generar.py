@@ -8,6 +8,12 @@ L = ['es', 'en', 'fr', 'de', 'it']
 N = ['Español', 'English', 'Français', 'Deutsch', 'Italiano']
 ROT = ['Idioma', 'Language', 'Langue', 'Sprache', 'Lingua']
 V = '11'
+# Estadísticas de visitas (Cloudflare Web Analytics, sin cookies). Solo en workink.page, no en la copia de GitHub.
+MEDIR = '''<script>
+if(location.hostname==='workink.page'){const s=document.createElement('script');s.type='module';
+s.src='https://static.cloudflareinsights.com/beacon.min.js?token=8c619eb050d04cffb8182bcf1cb530f7';document.body.append(s)}
+</script>
+'''
 lee = lambda f: open(os.path.join(AQUI, f), encoding='utf-8').read()
 
 def raiz(l): return './' if l == 'es' else '../'
@@ -33,6 +39,7 @@ def menu(l, pag):
 def comun(h, l, pag):
     h = h.replace('<html lang="es">', f'<html lang="{l}">').replace('<link rel="icon"', cabeza(l, pag) + '<link rel="icon"', 1)
     h = h.replace('</nav>\n</div></header>', '</nav>\n  ' + menu(l, pag) + '\n</div></header>', 1)
+    h = h.replace('</body>', MEDIR + '</body>', 1)
     h = re.sub(r'estilo\.css\?v=\d+', 'estilo.css?v=' + V, h)
     if l != 'es':
         h = h.replace('"../', '"../../').replace('href="estilo', 'href="../estilo').replace('src="img/', 'src="../img/')

@@ -255,5 +255,9 @@ if(i!=='es')location.replace((['fr','de','it'].includes(i)?i:'en')+'/'+location.
 <script>
 for(const b of document.querySelectorAll('.pausa'))b.onclick=()=>{b.textContent=b.parentElement.classList.toggle('parada')?'Reanudar':'Pausar'};
 </script>
+<script>
+if(location.hostname==='workink.page'){const s=document.createElement('script');s.type='module';
+s.src='https://static.cloudflareinsights.com/beacon.min.js?token=8c619eb050d04cffb8182bcf1cb530f7';document.body.append(s)}
+</script>
 </body>
 </html>
