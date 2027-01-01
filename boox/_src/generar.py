@@ -7,7 +7,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__)); WEB = os.path.dirname(AQUI)
 L = ['es', 'en', 'fr', 'de', 'it']
 N = ['Español', 'English', 'Français', 'Deutsch', 'Italiano']
 ROT = ['Idioma', 'Language', 'Langue', 'Sprache', 'Lingua']
-V = '8'
+V = '9'
 lee = lambda f: open(os.path.join(AQUI, f), encoding='utf-8').read()
 
 def raiz(l): return './' if l == 'es' else '../'
