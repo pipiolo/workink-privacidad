@@ -16,8 +16,6 @@ p{margin:0;max-width:62ch}
 /* dos bandas blancas seguidas se separan con una línea; --marca (amarillo) queda solo para las animaciones */
 .banda:not(.negro)+.banda:not(.negro){border-top:1.5px solid var(--tinta)}
 .negro{background:var(--tinta);color:var(--papel)}
-.borrador{background:var(--tinta);color:var(--papel);font-size:14px;padding:8px max(5vw,18px);text-align:center}
-.borrador p{margin:0 auto}
 header{position:sticky;top:0;z-index:5;background:var(--papel);border-bottom:1.5px solid var(--tinta);padding:0 max(5vw,18px)}
 header .dentro{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:60px}
 .logo{font-weight:700;font-size:21px;letter-spacing:-.02em;text-decoration:none;padding:10px 0}
