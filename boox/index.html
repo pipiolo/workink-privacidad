@@ -6,8 +6,17 @@
 <title>Workink, agenda manuscrita para Boox</title>
 <meta name="description" content="Agenda manuscrita para tabletas Boox: día, semana, mes, reuniones y tareas escritas a mano, con búsqueda en lo escrito y copia opcional en tu Google Drive.">
 <meta name="robots" content="noindex">
+<link rel="alternate" hreflang="es" href="./">
+<link rel="alternate" hreflang="en" href="./en/">
+<link rel="alternate" hreflang="fr" href="./fr/">
+<link rel="alternate" hreflang="de" href="./de/">
+<link rel="alternate" hreflang="it" href="./it/">
+<script>
+if(!/[?&]es\b/.test(location.search)){const i=(navigator.language||'en').slice(0,2).toLowerCase();
+if(i!=='es')location.replace((['fr','de','it'].includes(i)?i:'en')+'/'+location.hash)}
+</script>
 <link rel="icon" href="../app/icon-192.png">
-<link rel="stylesheet" href="estilo.css?v=5">
+<link rel="stylesheet" href="estilo.css?v=6">
 </head>
 <body>
 <div class="borrador"><p>Borrador para validar. Todavía no es la web definitiva.</p></div>
@@ -20,8 +29,9 @@
     <a class="ancho" href="#ocr">OCR</a>
     <a class="ancho" href="#buscar">Buscar</a>
     <a href="#funciones">Funciones</a>
-    <a href="privacidad.html">Privacidad</a>
+    <a href="privacidad.html?es">Privacidad</a>
   </nav>
+  <details class="idioma"><summary aria-label="Idioma: Español">ES</summary><div><a href="./?es" lang="es" hreflang="es" aria-current=true>Español</a><a href="./en/" lang="en" hreflang="en">English</a><a href="./fr/" lang="fr" hreflang="fr">Français</a><a href="./de/" lang="de" hreflang="de">Deutsch</a><a href="./it/" lang="it" hreflang="it">Italiano</a></div></details>
 </div></header>
 
 <main>
@@ -31,7 +41,7 @@
     <p><b>Olvídate de los planificadores en PDF.</b> Escribe a mano tu día, tus reuniones y tus tareas. Rodea una frase con el lápiz y pasa a tu lista de tareas. Busca una palabra y aparece la hoja donde la escribiste, también sin conexión.</p>
     <div class="pronto"><b>Próximamente en Google Play</b><a href="#funciones">Ver todas las funciones</a></div>
   </div>
-  <div class="tableta"><div><img src="img/reunion.webp" width="1404" height="1872" alt="Hoja de la reunión «Reforma oficina», con notas a mano, un importe resaltado y dos tareas pendientes arriba"></div></div>
+  <div class="tableta"><div><img src="img/es/reunion.webp" width="1404" height="1872" alt="Hoja de la reunión «Reforma oficina», con notas a mano, un importe resaltado y dos tareas pendientes arriba"></div></div>
 </div></section>
 
 <section class="banda negro" id="pdf"><div class="dentro">
@@ -53,10 +63,10 @@
   <h2>Una hoja para cada día, semana, mes y año</h2>
   <p class="entrada">Las hojas ya están hechas y enlazadas entre sí: toca una fecha y estás en ella. Se pasa de día deslizando un dedo y de hoja deslizando dos.</p>
   <div class="hojas">
-    <figure><img class="hoja" loading="lazy" src="img/home.webp" width="1404" height="1872" alt="Pantalla de inicio con calendario, tareas y reuniones"><figcaption><b>Inicio</b>Calendario, tareas pendientes y últimas reuniones, de un vistazo.</figcaption></figure>
-    <figure><img class="hoja" loading="lazy" src="img/dia.webp" width="1404" height="1872" alt="Hoja de día con horario, tareas y notas rápidas"><figcaption><b>Día</b>Horario, tareas y notas rápidas. Añade las hojas de notas que necesites.</figcaption></figure>
-    <figure><img class="hoja" loading="lazy" src="img/semana.webp" width="1404" height="1872" alt="Hoja de semana con cinco días en columnas y la lista de tareas debajo"><figcaption><b>Semana</b>De lunes a viernes en columnas, con las reuniones de cada día.</figcaption></figure>
-    <figure><img class="hoja" loading="lazy" src="img/mes.webp" width="1404" height="1872" alt="Hoja de mes con calendario, objetivos, proyectos clave y notas"><figcaption><b>Mes y año</b>Objetivos, proyectos clave y notas del mes. El año sirve de índice.</figcaption></figure>
+    <figure><img class="hoja" loading="lazy" src="img/es/home.webp" width="1404" height="1872" alt="Pantalla de inicio con calendario, tareas y reuniones"><figcaption><b>Inicio</b>Calendario, tareas pendientes y últimas reuniones, de un vistazo.</figcaption></figure>
+    <figure><img class="hoja" loading="lazy" src="img/es/dia.webp" width="1404" height="1872" alt="Hoja de día con horario, tareas y notas rápidas"><figcaption><b>Día</b>Horario, tareas y notas rápidas. Añade las hojas de notas que necesites.</figcaption></figure>
+    <figure><img class="hoja" loading="lazy" src="img/es/semana.webp" width="1404" height="1872" alt="Hoja de semana con cinco días en columnas y la lista de tareas debajo"><figcaption><b>Semana</b>De lunes a viernes en columnas, con las reuniones de cada día.</figcaption></figure>
+    <figure><img class="hoja" loading="lazy" src="img/es/mes.webp" width="1404" height="1872" alt="Hoja de mes con calendario, objetivos, proyectos clave y notas"><figcaption><b>Mes y año</b>Objetivos, proyectos clave y notas del mes. El año sirve de índice.</figcaption></figure>
   </div>
 </div></section>
 
@@ -70,7 +80,7 @@
       <li>Las tareas se completan, no se borran: siempre puedes volver a abrirlas.</li>
     </ul>
   </div>
-  <div class="recorte"><img loading="lazy" src="img/lazo.webp" width="1404" height="1872" style="aspect-ratio:1404/1235;object-fit:cover;object-position:top" alt="Una línea escrita a mano rodeada con el lazo y el menú con Tarea, Texto, Borrar, Mover y Copiar"></div>
+  <div class="recorte"><img loading="lazy" src="img/es/lazo.webp" width="1404" height="1872" style="aspect-ratio:1404/1235;object-fit:cover;object-position:top" alt="Una línea escrita a mano rodeada con el lazo y el menú con Tarea, Texto, Borrar, Mover y Copiar"></div>
 </div></section>
 
 <section class="banda negro" id="ordenar"><div class="dentro par">
@@ -86,8 +96,8 @@
   <div class="demo" id="demo">
     <div class="lista" role="img" aria-label="Animación: un dedo arrastra «Llamar al gestor» del sexto al primer puesto y, al levantarlo, la lista cambia de orden">
       <i class="marca m1"></i><i class="marca m2"></i>
-      <img class="antes" src="img/orden-antes.webp" width="1341" height="753" alt="">
-      <img class="despues" src="img/orden-despues.webp" width="1341" height="753" alt="">
+      <img class="antes" src="img/es/orden-antes.webp" width="1341" height="753" alt="">
+      <img class="despues" src="img/es/orden-despues.webp" width="1341" height="753" alt="">
       <i class="rastro"></i>
       <div class="dedo"><i class="toque"></i><svg viewBox="0 0 48 62" aria-hidden="true"><path d="M13 9a5.5 5.5 0 0 1 11 0v19l1-.2a4.6 4.6 0 0 1 8.300 1.700 4.500 4.500 0 0 1 7.700 2.300 4 4 0 0 1 5 4V45c0 9-5.500 15-14 15h-4c-5.500 0-9-2.200-12-6.500L4.500 41.500c-3-4.500 2-8.500 5.500-5.200l3 3z"/><path d="M25 28v7M33.300 30v6M41 32.500v5" /></svg></div>
     </div>
@@ -99,8 +109,8 @@
   <div class="demo">
     <div class="lista viaje" role="img" aria-label="Animación: un toque en «Confirmar fecha con el electricista», en la lista de tareas, abre la hoja de la reunión donde se escribió">
       <i class="marca v1"></i><i class="marca v2"></i>
-      <img class="va" src="img/tarea-lista.webp" width="1404" height="1150" alt="">
-      <img class="vb" src="img/tarea-hoja.webp" width="1404" height="1150" alt="">
+      <img class="va" src="img/es/tarea-lista.webp" width="1404" height="1150" alt="">
+      <img class="vb" src="img/es/tarea-hoja.webp" width="1404" height="1150" alt="">
       <div class="dedo2"><i class="toque2"></i><svg viewBox="0 0 48 62" aria-hidden="true"><path d="M13 9a5.5 5.5 0 0 1 11 0v19l1-.2a4.6 4.6 0 0 1 8.300 1.700 4.500 4.500 0 0 1 7.700 2.300 4 4 0 0 1 5 4V45c0 9-5.500 15-14 15h-4c-5.500 0-9-2.200-12-6.500L4.500 41.500c-3-4.500 2-8.500 5.500-5.200l3 3z"/><path d="M25 28v7M33.300 30v6M41 32.500v5" /></svg></div>
     </div>
     <button type="button" class="pausa">Pausar</button>
@@ -136,7 +146,7 @@
 </div></section>
 
 <section class="banda" id="buscar"><div class="dentro par">
-  <div class="recorte"><img loading="lazy" src="img/buscar.webp" width="1404" height="1872" style="aspect-ratio:1404/1080;object-fit:cover;object-position:top" alt="Búsqueda de la palabra presupuesto, con tres resultados y un recorte de lo escrito en cada uno"></div>
+  <div class="recorte"><img loading="lazy" src="img/es/buscar.webp" width="1404" height="1872" style="aspect-ratio:1404/1080;object-fit:cover;object-position:top" alt="Búsqueda de la palabra presupuesto, con tres resultados y un recorte de lo escrito en cada uno"></div>
   <div class="primero">
     <h2>Busca en lo que escribiste a mano</h2>
     <p>Escribe una palabra y Workink te enseña un recorte de cada hoja donde aparece. Al abrirlo, la palabra aparece enmarcada en la hoja.</p>
@@ -218,12 +228,12 @@
 <section class="banda negro" id="privacidad"><div class="dentro">
   <h2>Sin cuenta, sin anuncios y sin servidores nuestros</h2>
   <p class="entrada">Lo que escribes no nos llega. Se queda en tu tableta y, solo si lo conectas, en tu propio Google Drive.</p>
-  <a class="boton" href="privacidad.html">Leer la política de privacidad</a>
+  <a class="boton" href="privacidad.html?es">Leer la política de privacidad</a>
 </div></section>
 </main>
 
 <footer><div class="dentro">
-  <nav aria-label="Pie"><a href="privacidad.html">Política de privacidad</a><a href="../condiciones.html">Condiciones del servicio</a><a href="https://github.com/pipiolo/workink-privacidad/issues">Contacto</a></nav>
+  <nav aria-label="Pie"><a href="privacidad.html?es">Política de privacidad</a><a href="../condiciones.html">Condiciones del servicio</a><a href="https://github.com/pipiolo/workink-privacidad/issues">Contacto</a></nav>
   <p>Las imágenes muestran las hojas de Workink con contenido de ejemplo.</p>
   <p>Workink es una aplicación independiente, sin relación con Onyx ni con Google. Boox es una marca de Onyx International. Google Play y Google Drive son marcas de Google LLC.</p>
 </div></footer>

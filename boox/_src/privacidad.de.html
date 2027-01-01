@@ -1,0 +1,67 @@
+<h1>Datenschutzerklärung von Workink</h1>
+<p class="entrada">Entwurf vom 1. Januar 2027. Gilt für Workink für Boox-Tablets, vertrieben über Google Play.</p>
+<div class="resumen">
+<p><b>Kurz gesagt.</b> Was du schreibst, wird auf deinem Tablet gespeichert. Wenn du Google Drive verbindest, wird es auch in dein eigenes Drive kopiert. Der Entwickler erhält deine Blätter nicht und hat keine Server, auf denen er sie speichern könnte.</p>
+<p>Die Google-Komponente zur Handschrifterkennung arbeitet auf dem Tablet, sendet aber technische Nutzungsdaten an Google. Was du schreibst, ist darin nicht enthalten.</p>
+</div>
+
+<h2>Wer verantwortlich ist</h2>
+<p>Workink wird von einer Einzelperson entwickelt, <a href="https://github.com/pipiolo">pipiolo auf GitHub</a>. Die Kontaktmöglichkeiten stehen am Ende dieser Seite.</p>
+
+<h2>Was die App auf deinem Tablet speichert</h2>
+<ul>
+<li>Deine handschriftlichen Blätter, Aufgaben und Meetings mit Titeln, Daten und Uhrzeiten.</li>
+<li>Den aus deiner Handschrift erkannten Text, in einem Index für die Suche.</li>
+<li>Deine Einstellungen und die Sicherungen, die die App vor einer manuellen Synchronisierung anlegt.</li>
+<li>Wenn du Google Drive verbindest: die von Google erteilte Zugriffsberechtigung und die E-Mail-Adresse dieses Kontos, um dir zu zeigen, welches verbunden ist.</li>
+</ul>
+<p>Diese Daten liegen im privaten Speicher der App. Workink verlangt keinen Zugriff auf Standort, Kontakte, Kamera, Mikrofon oder Kalender und hat keine eigenen Konten.</p>
+
+<h2>Google Drive, nur wenn du es verbindest</h2>
+<p>Workink verlangt ausschließlich die Berechtigung <code>drive.appdata</code>. Sie gibt Zugriff auf einen versteckten Ordner der App in deinem Drive. Deine übrigen Dateien kann die App weder sehen noch ändern.</p>
+<p>In diesen Ordner werden deine Blätter, Aufgaben und Meetings kopiert, dazu der Suchindex mit dem erkannten Text. Das dient allein dazu, auf deinen Geräten denselben Stand zu haben. Die Daten werden verschlüsselt (HTTPS) zwischen deinem Tablet und Google übertragen und laufen nicht über den Entwickler. Google verarbeitet sie gemäß seiner <a href="https://policies.google.com/privacy?hl=de">Datenschutzerklärung</a>.</p>
+<p>Die Nutzung der von Google-APIs erhaltenen Informationen durch Workink entspricht der <a href="https://developers.google.com/terms/api-services-user-data-policy">Nutzerdatenrichtlinie für Google-API-Dienste</a>, einschließlich der Anforderungen zur eingeschränkten Nutzung.</p>
+
+<h2>Handschrifterkennung</h2>
+<p>Workink verwendet ML Kit von Google, um deine Handschrift zu erkennen. Es kommt bei der Suche zum Einsatz, beim Umwandeln von Handschrift in Text und im Hintergrund, um den Suchindex vorzubereiten. Die Erkennung findet auf dem Tablet statt: Weder deine Handschrift noch der erkannte Text werden zur Erkennung an Google gesendet. Das Sprachmodell wird beim ersten Mal von Google geladen; danach funktioniert die Erkennung offline.</p>
+<p>ML Kit sendet jedoch technische Daten an Google, zur Diagnose und Nutzungsanalyse:</p>
+<ul>
+<li>Geräteinformationen wie Hersteller, Modell und Systemversion;</li>
+<li>Name und Version der App;</li>
+<li>eine Kennung der Installation, die nicht dazu bestimmt ist, dich oder dein Tablet zu identifizieren;</li>
+<li>Leistung, Konfiguration und verwendete Sprache, Größe der verarbeiteten Daten, Art des Vorgangs und Fehlercodes.</li>
+</ul>
+<p>Laut Google werden diese Daten verschlüsselt übertragen, und ML Kit gibt sie nicht an Dritte weiter. Der Entwickler erhält sie nicht. Einzelheiten stehen in den <a href="https://developers.google.com/ml-kit/android-data-disclosure">Angaben von Google zu ML Kit</a>.</p>
+
+<h2>Mit wem deine Daten geteilt werden</h2>
+<p>Der Entwickler erhält, verkauft und teilt deine Daten nicht, und die App enthält keine Werbung. Daten verlassen das Tablet nur in diesen Fällen:</p>
+<ul>
+<li>an dein Google Drive, wenn du es verbindest;</li>
+<li>an Google, die oben beschriebenen technischen Daten von ML Kit;</li>
+<li>an ein Ziel deiner Wahl, wenn du ein PDF, einen Text oder eine Sicherung exportierst oder versendest;</li>
+<li>an dein Google-Konto, wenn die Android-Sicherung eingeschaltet ist, die das System selbst verwaltet.</li>
+</ul>
+
+<h2>Wie lange Daten bleiben und wie du sie löschst</h2>
+<p>Deine Daten bleiben erhalten, bis du sie löschst. Der Entwickler kann das nicht für dich tun, weil er keinen Zugriff darauf hat.</p>
+<ul>
+<li><b>Auf dem Tablet:</b> Geschriebenes kannst du in der App löschen. Aufgaben werden erledigt, aber nicht einzeln gelöscht. Um alles zu löschen, nutze „Daten löschen“ in den Android-Einstellungen oder deinstalliere die App.</li>
+<li><b>In Google Drive:</b> Das Deinstallieren der App löscht diese Kopie nicht. Öffne Drive am Computer, geh zu Einstellungen, Apps verwalten, suche Workink und wähle, die ausgeblendeten App-Daten zu löschen.</li>
+<li><b>Die Google-Berechtigung:</b> „Drive trennen“ entfernt sie vom Tablet. Um sie auch bei Google zu entziehen, öffne <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
+<li><b>Was du exportiert hast,</b> bleibt dort, wo du es gespeichert oder hingeschickt hast.</li>
+</ul>
+
+<h2>Sicherheit</h2>
+<p>Android verhindert, dass andere Apps den privaten Speicher von Workink lesen, und die Verbindungen zu Google sind verschlüsselt. Workink verschlüsselt die Blätter nicht zusätzlich: Schütze dein Tablet mit einer Displaysperre und dein Google-Konto mit der Bestätigung in zwei Schritten.</p>
+
+<h2>Kinder</h2>
+<p>Workink richtet sich nicht an Kinder unter 13 Jahren.</p>
+
+<h2>Deine Rechte</h2>
+<p>Du kannst deine Daten direkt in der App und in deinem Google-Konto einsehen, berichtigen, exportieren und löschen. Wenn du in der Europäischen Union lebst, kannst du dich außerdem bei deiner Datenschutzbehörde beschweren.</p>
+
+<h2>Änderungen dieser Erklärung</h2>
+<p>Wenn sich ändert, wie Workink Daten verwendet, werden diese Seite und ihr Datum aktualisiert, bevor die Änderung in der App ankommt.</p>
+
+<h2>Kontakt</h2>
+<p>Schreib auf der <a href="https://github.com/pipiolo/workink-privacidad/issues">Anfrageseite von Workink</a>. Sie ist öffentlich: Gib dort bitte keine persönlichen Daten an.</p>

@@ -4,20 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Política de privacidad de Workink</title>
-<meta name="description" content="Qué datos usa Workink para Boox, dónde se guardan y cómo borrarlos. Privacy policy, in Spanish and English.">
+<meta name="description" content="Qué datos usa Workink para Boox, dónde se guardan y cómo borrarlos.">
 <meta name="robots" content="noindex">
+<link rel="alternate" hreflang="es" href="./privacidad.html">
+<link rel="alternate" hreflang="en" href="./en/privacidad.html">
+<link rel="alternate" hreflang="fr" href="./fr/privacidad.html">
+<link rel="alternate" hreflang="de" href="./de/privacidad.html">
+<link rel="alternate" hreflang="it" href="./it/privacidad.html">
+<script>
+if(!/[?&]es\b/.test(location.search)){const i=(navigator.language||'en').slice(0,2).toLowerCase();
+if(i!=='es')location.replace((['fr','de','it'].includes(i)?i:'en')+'/privacidad.html'+location.hash)}
+</script>
 <link rel="icon" href="../app/icon-192.png">
-<link rel="stylesheet" href="estilo.css?v=5">
+<link rel="stylesheet" href="estilo.css?v=6">
 </head>
 <body>
 <div class="borrador"><p>Borrador para validar. Todavía no está en vigor.</p></div>
 <header><div class="dentro">
-  <a class="logo" href="./">Workink</a>
-  <nav aria-label="Principal"><a class="ancho" href="./#funciones">Funciones</a><a href="#es">Español</a><a href="#en" lang="en">English</a></nav>
+  <a class="logo" href="./?es">Workink</a>
+  <nav><a href="./?es#funciones">Funciones</a></nav>
+  <details class="idioma"><summary aria-label="Idioma: Español">ES</summary><div><a href="./privacidad.html?es" lang="es" hreflang="es" aria-current=true>Español</a><a href="./en/privacidad.html" lang="en" hreflang="en">English</a><a href="./fr/privacidad.html" lang="fr" hreflang="fr">Français</a><a href="./de/privacidad.html" lang="de" hreflang="de">Deutsch</a><a href="./it/privacidad.html" lang="it" hreflang="it">Italiano</a></div></details>
 </div></header>
-<main class="banda"><div class="texto-legal">
-
-<article id="es">
+<main class="banda"><article class="texto-legal">
 <h1>Política de privacidad de Workink</h1>
 <p class="entrada">Borrador del 1 de enero de 2027. Se aplica a Workink para tabletas Boox distribuida en Google Play.</p>
 <div class="resumen">
@@ -85,80 +93,7 @@
 
 <h2>Contacto</h2>
 <p>Escribe en <a href="https://github.com/pipiolo/workink-privacidad/issues">la página de consultas de Workink</a>. Es pública: no incluyas datos personales.</p>
-</article>
-
-<hr>
-
-<article id="en" lang="en">
-<h1>Workink privacy policy</h1>
-<p class="entrada">Draft of 1 January 2027. It applies to Workink for Boox tablets distributed on Google Play.</p>
-<div class="resumen">
-<p><b>In short.</b> What you write is stored on your tablet. If you connect Google Drive, it is also copied to your own Drive. The developer does not receive your pages and has no servers to store them on.</p>
-<p>The Google component that recognises handwriting works on the tablet, but it sends technical usage data to Google. That data does not include what you write.</p>
-</div>
-
-<h2>Who is responsible</h2>
-<p>Workink is developed by an individual, <a href="https://github.com/pipiolo">pipiolo on GitHub</a>. Contact details are at the end of this page.</p>
-
-<h2>What the app stores on your tablet</h2>
-<ul>
-<li>Your handwritten pages, tasks and meetings, with their titles, dates and times.</li>
-<li>The text recognised from your handwriting, in an index used for search.</li>
-<li>Your settings, and the backups the app makes before a manual sync.</li>
-<li>If you connect Google Drive, the access permission granted by Google and that account's email address, to show you which account is connected.</li>
-</ul>
-<p>This data is kept in the app's private storage. Workink does not request access to your location, contacts, camera, microphone or calendar, and it has no accounts of its own.</p>
-
-<h2>Google Drive, only if you connect it</h2>
-<p>Workink requests only the <code>drive.appdata</code> permission. It gives access to a hidden folder that belongs to the app inside your Drive. The app cannot see or change any of your other files.</p>
-<p>Your pages, tasks and meetings are copied to that folder, together with the search index containing the recognised text. This is used only to keep your devices in step. Data travels encrypted (HTTPS) between your tablet and Google and does not pass through the developer. Google handles it under its <a href="https://policies.google.com/privacy?hl=en">privacy policy</a>.</p>
-<p>Workink's use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
-
-<h2>Handwriting recognition</h2>
-<p>Workink uses Google's ML Kit to recognise your handwriting. It is used when you search, when you turn handwriting into text and, in the background, to prepare the search index. Recognition happens on the tablet: neither your handwriting nor the resulting text is sent to Google for recognition. The language model is downloaded from Google the first time; after that, recognition works offline.</p>
-<p>ML Kit does send technical data to Google, for diagnostics and usage analytics:</p>
-<ul>
-<li>device information, such as manufacturer, model and system version;</li>
-<li>the app's package name and version;</li>
-<li>a per-installation identifier that is not intended to identify you or your tablet;</li>
-<li>performance, configuration and language used, size of the data processed, type of operation and error codes.</li>
-</ul>
-<p>According to Google, this data is encrypted in transit and ML Kit does not transfer it to third parties. The developer does not receive it. See <a href="https://developers.google.com/ml-kit/android-data-disclosure">Google's ML Kit data disclosure</a> for details.</p>
-
-<h2>Who your data is shared with</h2>
-<p>The developer does not receive, sell or share your data, and the app has no advertising. Data leaves the tablet only in these cases:</p>
-<ul>
-<li>to your Google Drive, if you connect it;</li>
-<li>to Google, the ML Kit technical data described above;</li>
-<li>to wherever you choose, when you export or send a PDF, text or a backup;</li>
-<li>to your Google account, if you have Android backup turned on, which the system itself manages.</li>
-</ul>
-
-<h2>How long data is kept and how to delete it</h2>
-<p>Your data is kept until you delete it. The developer cannot do this for you, having no access to it.</p>
-<ul>
-<li><b>On the tablet:</b> you can erase what you wrote in the app. Tasks are completed but not deleted one by one. To delete everything, use “Clear data” in Android settings or uninstall the app.</li>
-<li><b>In Google Drive:</b> uninstalling the app does not delete this copy. In Drive on a computer, open Settings, Manage apps, find Workink and choose to delete hidden app data.</li>
-<li><b>Google's permission:</b> “Disconnect Drive” removes it from the tablet. To withdraw it at Google too, go to <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
-<li><b>Anything you exported</b> stays where you saved or sent it.</li>
-</ul>
-
-<h2>Security</h2>
-<p>Android prevents other apps from reading Workink's private storage, and connections to Google are encrypted. Workink does not add its own encryption to your pages: protect your tablet with a screen lock and your Google account with two-step verification.</p>
-
-<h2>Children</h2>
-<p>Workink is not directed at children under 13.</p>
-
-<h2>Your rights</h2>
-<p>You can view, correct, export and delete your data directly in the app and in your Google account. If you live in the European Union, you can also complain to your data protection authority.</p>
-
-<h2>Changes to this policy</h2>
-<p>If the way Workink uses data changes, this page and its date will be updated before the change reaches the app.</p>
-
-<h2>Contact</h2>
-<p>Write on <a href="https://github.com/pipiolo/workink-privacidad/issues">Workink's enquiries page</a>. It is public, so please do not include personal data.</p>
-</article>
-</div></main>
-<footer><div class="dentro"><nav aria-label="Pie"><a href="./">Workink</a><a href="../condiciones.html">Condiciones del servicio</a></nav></div></footer>
+</article></main>
+<footer><div class="dentro"><nav><a href="./?es">Workink</a><a href="../condiciones.html" hreflang="es">Condiciones del servicio</a></nav></div></footer>
 </body>
 </html>
