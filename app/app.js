@@ -534,6 +534,34 @@ function navBar() {
 }
 
 // ---------------------------------------------------------------- tareas en la hoja
+/**
+ * Como se apoya la escritura de una tarea: feet, altura (desde arriba) de la linea imaginaria de las letras, la mediana de
+ * los puntos mas bajos de sus trazos, para que los rabos de p, g, j no cuenten; con varias lineas, la ultima (one = false).
+ * Igual que Task.measure en Android.
+ */
+function taskShape(tk) {
+  if (tk._shape) return tk._shape;
+  const h = tk.h, turn = Math.min(4, 0.12 * h), lows = [], ends = [];
+  for (const a of tk.strokes) {
+    if (a.length < 6 || a[2] < 0) continue;
+    let lo = a[1], hi = a[1], dir = 0, top = a[1], bottom = a[1];      // dir 1: bajando; -1: subiendo
+    for (let i = 4; i < a.length; i += 3) {
+      const y = a[i];
+      top = Math.min(top, y); bottom = Math.max(bottom, y);
+      lo = Math.min(lo, y); hi = Math.max(hi, y);
+      if (dir >= 0 && hi - y >= turn) { lows.push(hi); dir = -1; lo = y; }
+      else if (dir <= 0 && y - lo >= turn) { dir = 1; hi = y; }
+    }
+    if (dir === 1) lows.push(hi);
+    if (bottom - top >= 5) ends.push([top, bottom]);
+  }
+  const mid = (from) => { const l = lows.filter((y) => y > from).sort((x, y) => x - y); return l.length ? l[l.length >> 1] : h; };
+  const m = mid(0.2 * h);
+  // otra linea: al menos dos trazos enteros por debajo de las letras, o muy por encima (un rabo sale de su letra)
+  const one = h <= 45 || (ends.filter((e) => e[0] > m + 6).length < 2 && ends.filter((e) => e[1] < m - 22).length < 2);
+  tk._shape = { one, feet: one ? m : mid(h - 28) };
+  return tk._shape;
+}
 function drawTask(tk, x0, baseline, maxW, maxH) {
   maxH = maxH || 37;
   if (tk.typed && tk.text && tk.text.trim()) {
@@ -543,8 +571,11 @@ function drawTask(tk, x0, baseline, maxW, maxH) {
     text(fit(str, size, false, maxW), x0, baseline - 2, size);
     return;
   }
-  const sc = Math.min(1.25, maxW / Math.max(1, tk.w), maxH / Math.max(1, tk.h));
-  const y0 = baseline - tk.h * sc;
+  // el tamano de la hoja original, en proporcion a la altura de la fila: ampliado mas, las filas se pisan
+  // y solo se reduce si no cabe a lo ancho (o si son varias lineas)
+  const sh = taskShape(tk);
+  const sc = Math.min(maxH >= 37 ? 1.1 : 1, maxW / Math.max(1, tk.w), sh.one ? 9 : maxH / Math.max(1, tk.h));
+  const y0 = baseline - sh.feet * sc; // las letras en la linea y los rabos por debajo, como en su hoja
   const wf = Math.max(0.75, sc);
   C.strokeStyle = '#000'; C.lineCap = 'round'; C.lineJoin = 'round';
   for (const a of tk.strokes) {
@@ -591,7 +622,7 @@ function taskLine(tk, x0, x1, j, dateW) {
   if (!tk) return;
   const star = bornInList(tk);
   const tagW = meetTag(tk, x1 - dateW - 2 - (star ? 14 : 0), y - 3, 52);
-  drawTask(tk, x0 + 28, y - 3, x1 - dateW - (x0 + 28) - (star ? 16 : 0) - tagW, 30);
+  drawTask(tk, x0 + 28, y, x1 - dateW - (x0 + 28) - (star ? 16 : 0) - tagW, 30);
   taskDate(tk, x1 - 2, y - 3);
   if (star) starAt(PX(x1 - dateW - 6), TY(y - 13), 6.5 * S2);
   link(x0 - 8, y - 30, x0 + 34, y + 1, () => setDone(tk.id, true));
@@ -775,7 +806,7 @@ function tHome(r) {
   if (!pend.length) text(t('Sin tareas pendientes.'), tx0, 146, 11, false, 'left', GRAY);
   for (let k = 0; k < Math.min(pend.length, 9); k++) {
     const top = 140 + 30 * k, tk = pend[k], ax = R - DATE_W;
-    rc(tx0, top - 8, tx0 + 14, top + 6);
+    rc(tx0, top - 4, tx0 + 14, top + 10);
     ln(tx0 + 20, top + 10, R, top + 10, 'thin');
     drawTask(tk, tx0 + 20, top + 10, ax - tx0 - 24, 26);
     taskDate(tk, R - 2, top + 8);
@@ -1166,7 +1197,7 @@ function meetPanel(r, y) {
     const tk = list[i], top = y + PHDR + ROWH * i;
     ln(14, top, R, top, 'thin');
     rc(22, top + 10, 42, top + 30);
-    drawTask(tk, 52, top + 34, R - 52 - 56, 30);
+    drawTask(tk, 52, top + 30, R - 52 - 56, 30);
     const o = refFromKey(tk.origin || '');
     if (o && o.kind === 'meet') {
       text(t('pág. ') + o.n, R - 8, top + 24, 9, false, 'right', GRAY);
@@ -1911,6 +1942,17 @@ function updateBar() {
   $('tRedo').classList.toggle('dim', !INKABLE[k]);
 }
 
+// Al usar un boton de la barra se pliega el submenu que hubiera abierto de otro (como en Android).
+bar.addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const tool = ['tPen', 'tHl', 'tEr', 'tLasso'].includes(b.id);
+  if (!tool) hideSizes();   // las herramientas ya lo hacen en setTool
+  if (S.settingsOpen && b.id !== 'tSet') hideRow();
+  if (!tool && S.tool === 'lasso' && !S.settingsOpen && rowEl.style.display === 'flex') {
+    setTool('pen');         // la seleccion del lazo se descarta
+  }
+}, true);
 $('tHome').addEventListener('click', () => { savePage(); go(ref('home', today())); });
 $('tToday').addEventListener('click', () => go(ref('day', today())));
 $('tPrev').addEventListener('click', prevSheet);
