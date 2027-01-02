@@ -5,7 +5,7 @@
  */
 'use strict';
 
-const VERSION = 'web 1.8';
+const VERSION = 'web 1.9';
 
 // ---------------------------------------------------------------- medidas (iguales a Android)
 const PAGE_W = 595, PAGE_H = 868, MAX_PAGE_W = 720;
@@ -34,12 +34,60 @@ function widthFor(p) {
 }
 const hlLevelOf = (p) => Math.max(0, Math.min(4, Math.round(-p) - 1));
 
+// ---------------------------------------------------------------- colores
+// 0 es el de siempre (negro / gris). El numero de color se guarda DENTRO de la presion, en decimales que no cambian el
+// grosor: las versiones que no conocen los colores abren la hoja igual (en negro o gris) y no lo pierden al guardarla.
+// No cambiar el orden ni los numeros: estan en las hojas guardadas. Igual que InkColor en Android.
+const PEN_COLORS = ['#000000', '#1f4fd8', '#d32f2f', '#1e8e3e', '#e8710a', '#7b3fb5'];
+const HL_COLORS = ['#c4c4c4', '#fff176', '#b4f0a0', '#ffb8d9', '#a8dcff', '#ffd29a'];
+const PEN_COLOR_NAMES = ['Negro', 'Azul', 'Rojo', 'Verde', 'Naranja', 'Morado'];
+const HL_COLOR_NAMES = ['Gris', 'Amarillo', 'Verde', 'Rosa', 'Azul', 'Naranja'];
+const INK_UNIT = 262144, INK_SIG = [0x55, 0x2A];   // 2^18: exacto en float32 hasta 64
+
+/** Boli: presion en pasos de 1/128 + una marca de 11 bits (firma que alterna en cada punto, y color). */
+function penTag(p, i, color) {
+  if (!color) return p;
+  const lv = Math.max(0, Math.min(4, Math.floor(p / 10)));
+  return 10 * lv + Math.round((p - 10 * lv) * 128) / 128 + (INK_SIG[i % 2] * 16 + color) / INK_UNIT;
+}
+/** Resaltador: -(nivel + 1) menos color / 32 (al redondear sale el mismo nivel). */
+const hlTag = (level, color) => -(level + 1) - color / 32;
+
+/** Numero de color de un trazo guardado. Un color que esta version no conoce se ve como el de siempre. */
+function colorOf(a) {
+  const n = a.length / 3;
+  if (n < 2) return 0;
+  if (a[2] < 0) {
+    const c = Math.round((-a[2] - Math.round(-a[2])) * 32);
+    return c > 0 && c < HL_COLORS.length ? c : 0;
+  }
+  let color = 0;
+  for (let i = 0; i < n; i++) {
+    const v = a[i * 3 + 2] * INK_UNIT;
+    if (v !== Math.floor(v)) return 0;
+    const tag = v % 2048;
+    if (tag >> 4 !== INK_SIG[i % 2]) return 0;
+    if (i === 0) color = tag & 15; else if ((tag & 15) !== color) return 0;
+  }
+  return color < PEN_COLORS.length ? color : 0;
+}
+const inkColor = (a) => (a[2] < 0 ? HL_COLORS : PEN_COLORS)[colorOf(a)];
+
 // ---------------------------------------------------------------- idiomas (como Android)
 const LANGS = ['es', 'en', 'fr', 'it', 'de'];
 const LANG0 = (navigator.language || 'en').slice(0, 2).toLowerCase();
 const LI = LANGS.indexOf(LANG0) >= 0 ? LANGS.indexOf(LANG0) : 1;
 const LOC = LANGS[LI];
 const TR = {
+  'Negro': ['Negro', 'Black', 'Noir', 'Nero', 'Schwarz'],
+  'Gris': ['Gris', 'Grey', 'Gris', 'Grigio', 'Grau'],
+  'Azul': ['Azul', 'Blue', 'Bleu', 'Blu', 'Blau'],
+  'Rojo': ['Rojo', 'Red', 'Rouge', 'Rosso', 'Rot'],
+  'Verde': ['Verde', 'Green', 'Vert', 'Verde', 'Grün'],
+  'Naranja': ['Naranja', 'Orange', 'Orange', 'Arancione', 'Orange'],
+  'Morado': ['Morado', 'Purple', 'Violet', 'Viola', 'Lila'],
+  'Amarillo': ['Amarillo', 'Yellow', 'Jaune', 'Giallo', 'Gelb'],
+  'Rosa': ['Rosa', 'Pink', 'Rose', 'Rosa', 'Rosa'],
   'Año': ['Año', 'Year', 'Année', 'Anno', 'Jahr'],
   'Mes': ['Mes', 'Month', 'Mois', 'Mese', 'Monat'],
   'Semana': ['Semana', 'Week', 'Semaine', 'Settimana', 'Woche'],
@@ -230,6 +278,8 @@ const S = {
   tool: 'pen',            // pen | hl | eraser | lasso
   penLevel: 0,
   hlLevel: 0,
+  penColor: 0,            // indice en PEN_COLORS / HL_COLORS
+  hlColor: 0,
   hist: [], redo: [],
   sel: null,
   place: null,
@@ -245,9 +295,12 @@ try {
   const p = JSON.parse(localStorage.getItem('workink.tools') || '{}');
   if (Number.isInteger(p.penLevel)) S.penLevel = p.penLevel;
   if (Number.isInteger(p.hlLevel)) S.hlLevel = p.hlLevel;
+  if (PEN_COLORS[p.penColor]) S.penColor = p.penColor;
+  if (HL_COLORS[p.hlColor]) S.hlColor = p.hlColor;
 } catch (e) { /* nada */ }
 const saveTools = () => {
-  try { localStorage.setItem('workink.tools', JSON.stringify({ penLevel: S.penLevel, hlLevel: S.hlLevel })); } catch (e) { /* */ }
+  try { localStorage.setItem('workink.tools', JSON.stringify({ penLevel: S.penLevel, hlLevel: S.hlLevel,
+    penColor: S.penColor, hlColor: S.hlColor })); } catch (e) { /* */ }
 };
 
 function loadTasks() {
@@ -581,6 +634,7 @@ function drawTask(tk, x0, baseline, maxW, maxH) {
   for (const a of tk.strokes) {
     const n = a.length / 3;
     if (n === 0 || a[2] < 0) continue;
+    C.strokeStyle = inkColor(a);
     const segs = Math.max(1, n - 1);
     for (let i = 0; i < segs; i++) {
       const j = Math.min(i + 1, n - 1);
@@ -840,6 +894,7 @@ function tHome(r) {
       for (const a of dd.strokes) {
         const n = a.length / 3;
         if (n < 1 || a[2] < 0) continue;
+        C.strokeStyle = inkColor(a);
         C.beginPath();
         for (let j = 0; j < n; j++) {
           const X = PX(x0 + 6 + a[j * 3] * kk), Y = TY(y0 + 44 + (a[j * 3 + 1] - 148) * kk);
@@ -1244,14 +1299,14 @@ function drawStroke(c, a) {
     if (n < 2) return;
     c.save();
     c.globalCompositeOperation = 'darken'; // una sola capa: pasar varias veces no oscurece
-    c.strokeStyle = '#c4c4c4'; c.lineWidth = HL_WIDTH[hlLevelOf(a[2])] * S2; c.lineCap = 'butt'; c.lineJoin = 'round';
+    c.strokeStyle = inkColor(a); c.lineWidth = HL_WIDTH[hlLevelOf(a[2])] * S2; c.lineCap = 'butt'; c.lineJoin = 'round';
     c.beginPath(); c.moveTo(PX(a[0]), PY(a[1]));
     for (let i = 1; i < n; i++) c.lineTo(PX(a[i * 3]), PY(a[i * 3 + 1]));
     c.stroke();
     c.restore();
     return;
   }
-  c.strokeStyle = '#000'; c.lineCap = 'round'; c.lineJoin = 'round';
+  c.strokeStyle = inkColor(a); c.lineCap = 'round'; c.lineJoin = 'round';
   if (n === 1) { seg(c, a[0], a[1], a[0], a[1], a[2]); return; }
   for (let i = 1; i < n; i++) seg(c, a[(i - 1) * 3], a[(i - 1) * 3 + 1], a[i * 3], a[i * 3 + 1], a[i * 3 + 2]);
 }
@@ -1745,10 +1800,11 @@ document.addEventListener('contextmenu', (e) => e.preventDefault());
 function addPoint(x, y, e) {
   const pts = cur.pts, n = pts.length / 3;
   if (n > 0 && Math.abs(x - pts[pts.length - 3]) < 0.25 && Math.abs(y - pts[pts.length - 2]) < 0.25) return;
-  const p = cur.tool === 'hl' ? -(S.hlLevel + 1) : cur.tool === 'lasso' ? 0.5 : pressureOf(e) + 10 * S.penLevel;
+  const p = cur.tool === 'hl' ? hlTag(S.hlLevel, S.hlColor) : cur.tool === 'lasso' ? 0.5
+    : penTag(pressureOf(e) + 10 * S.penLevel, n, S.penColor);
   pts.push(x, y, p);
   if (cur.tool === 'hl' || cur.tool === 'lasso') { drawLive(); return; }
-  bctx.strokeStyle = '#000'; bctx.lineCap = 'round'; bctx.lineJoin = 'round';
+  bctx.strokeStyle = PEN_COLORS[S.penColor]; bctx.lineCap = 'round'; bctx.lineJoin = 'round';
   if (n === 0) seg(bctx, x, y, x, y, p);
   else seg(bctx, pts[pts.length - 6], pts[pts.length - 5], x, y, p);
 }
@@ -1762,7 +1818,7 @@ function drawLive() {
     lctx.strokeStyle = '#000'; lctx.lineWidth = 1.6 * dpr; lctx.setLineDash([7 * dpr, 6 * dpr]);
   } else {
     live.style.mixBlendMode = 'darken';
-    lctx.strokeStyle = '#c4c4c4'; lctx.lineWidth = HL_WIDTH[hlLevelOf(a[2])] * S2; lctx.setLineDash([]);
+    lctx.strokeStyle = HL_COLORS[S.hlColor]; lctx.lineWidth = HL_WIDTH[hlLevelOf(a[2])] * S2; lctx.setLineDash([]);
   }
   lctx.lineCap = cur.tool === 'lasso' ? 'round' : 'butt'; lctx.lineJoin = 'round';
   lctx.beginPath(); lctx.moveTo(PX(a[0]), PY(a[1]));
@@ -1788,6 +1844,9 @@ function finishStroke(c) {
   }
   if (c.tool !== 'pen' && c.tool !== 'hl') return;
   if (!c.pts.length || (c.tool === 'hl' && c.pts.length < 6)) { redraw(); return; }
+  if (c.tool === 'pen' && S.penColor && c.pts.length === 3) {   // un punto suelto: dos iguales, para que quepa la marca
+    c.pts.push(c.pts[0], c.pts[1], penTag(c.pts[2], 1, S.penColor));
+  }
   const a = Float32Array.from(c.pts);
   S.strokes.push(a);
   if (c.tool === 'hl' || S.ref.kind === 'meet') redraw();
@@ -1814,6 +1873,8 @@ function paintTools() {
   }
   $('tPenW').style.height = [1.5, 2.5, 4, 6, 8][PEN_ORDER.indexOf(S.penLevel)] + 'px';
   $('tHlW').style.height = [3, 5, 8, 11, 14][HL_ORDER.indexOf(S.hlLevel)] + 'px';
+  $('tPenW').style.background = S.penColor ? PEN_COLORS[S.penColor] : '';
+  $('tHlW').style.background = S.hlColor ? HL_COLORS[S.hlColor] : '';
 }
 function showSizes(tool) {
   const btn = $(tool === 'pen' ? 'tPen' : 'tHl');
@@ -1833,9 +1894,24 @@ function showSizes(tool) {
     });
     sizes.appendChild(b);
   });
-  sizes.style.left = Math.max(4, btn.offsetLeft - 90) + 'px';
+  const colors = tool === 'pen' ? PEN_COLORS : HL_COLORS, names = tool === 'pen' ? PEN_COLOR_NAMES : HL_COLOR_NAMES;
+  colors.forEach((col, i) => {
+    const b = document.createElement('button');
+    b.className = 'col' + (i === 0 ? ' first' : '') + (i === (tool === 'pen' ? S.penColor : S.hlColor) ? ' on' : '');
+    b.title = t(names[i]);
+    const sp = document.createElement('span');
+    sp.style.background = col;
+    b.appendChild(sp);
+    b.addEventListener('click', () => {
+      if (tool === 'pen') S.penColor = i; else S.hlColor = i;
+      saveTools(); paintTools(); hideSizes();
+    });
+    sizes.appendChild(b);
+  });
+  sizes.style.left = '4px';
   sizes.style.top = (bar.offsetHeight + 4) + 'px';
   sizes.style.display = 'flex';
+  sizes.style.left = Math.max(4, Math.min(btn.offsetLeft - 90, bar.offsetWidth - sizes.offsetWidth - 4)) + 'px';
 }
 function hideSizes() { sizes.style.display = 'none'; }
 

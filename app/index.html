@@ -54,6 +54,11 @@
     align-items: center; justify-content: center; border-radius: 4px; }
   #sizes button.on { outline: 2px solid #000; }
   #sizes span { display: block; background: #000; border-radius: 99px; width: 30px; }
+  #sizes { flex-wrap: wrap; max-width: calc(100% - 20px); }
+  #sizes button.col { width: 44px; }
+  #sizes button.col.first { border-left: 1px solid #999; border-radius: 0 4px 4px 0; margin-left: 4px; }
+  #sizes button.col span { width: 24px; height: 24px; box-shadow: 0 0 0 1px rgba(0,0,0,0.25); }
+  #bar button.on .w { box-shadow: 0 0 0 1px #fff; }
   #sizes span.hl { background: #c4c4c4; border-radius: 0; }
   #stage { position: absolute; left: 0; right: 0; bottom: 0; }
   #stage canvas { position: absolute; left: 0; top: 0; touch-action: none; }
@@ -121,10 +126,10 @@
   <div class="btns" id="mBtns"></div>
 </div></div>
 </div>
-<script src="store.js?v=1.8"></script>
-<script src="sync.js?v=1.8"></script>
-<script src="app.js?v=1.8"></script>
-<script src="ocr.js?v=1.8"></script>
-<script src="search.js?v=1.8"></script>
+<script src="store.js?v=1.9"></script>
+<script src="sync.js?v=1.9"></script>
+<script src="app.js?v=1.9"></script>
+<script src="ocr.js?v=1.9"></script>
+<script src="search.js?v=1.9"></script>
 </body>
 </html>
