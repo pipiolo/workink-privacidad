@@ -5,7 +5,7 @@
  */
 'use strict';
 
-const VERSION = 'web 1.7';
+const VERSION = 'web 1.8';
 
 // ---------------------------------------------------------------- medidas (iguales a Android)
 const PAGE_W = 595, PAGE_H = 868, MAX_PAGE_W = 720;
@@ -1212,7 +1212,7 @@ function drawStroke(c, a) {
   if (a[2] < 0) {
     if (n < 2) return;
     c.save();
-    c.globalCompositeOperation = 'multiply';
+    c.globalCompositeOperation = 'darken'; // una sola capa: pasar varias veces no oscurece
     c.strokeStyle = '#c4c4c4'; c.lineWidth = HL_WIDTH[hlLevelOf(a[2])] * S2; c.lineCap = 'butt'; c.lineJoin = 'round';
     c.beginPath(); c.moveTo(PX(a[0]), PY(a[1]));
     for (let i = 1; i < n; i++) c.lineTo(PX(a[i * 3]), PY(a[i * 3 + 1]));
@@ -1730,7 +1730,7 @@ function drawLive() {
     live.style.mixBlendMode = 'normal';
     lctx.strokeStyle = '#000'; lctx.lineWidth = 1.6 * dpr; lctx.setLineDash([7 * dpr, 6 * dpr]);
   } else {
-    live.style.mixBlendMode = 'multiply';
+    live.style.mixBlendMode = 'darken';
     lctx.strokeStyle = '#c4c4c4'; lctx.lineWidth = HL_WIDTH[hlLevelOf(a[2])] * S2; lctx.setLineDash([]);
   }
   lctx.lineCap = cur.tool === 'lasso' ? 'round' : 'butt'; lctx.lineJoin = 'round';
